@@ -1,3 +1,4 @@
+// Gallery section for buttons and icon buttons.
 import { useState } from 'react';
 import { Bell, Menu, Plus } from 'lucide-react';
 import { Row, Sample, Section } from '../Section.jsx';

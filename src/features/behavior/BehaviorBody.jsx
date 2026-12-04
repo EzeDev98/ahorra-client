@@ -1,3 +1,4 @@
+// The body of the Behavior screen in observation mode and in judgement mode.
 import Bar from '@shared/components/ui/Bar.jsx';
 import Card from '@shared/components/ui/Card.jsx';
 import DetailRow from '@shared/components/ui/DetailRow.jsx';
@@ -9,9 +10,6 @@ import HabitList from './HabitList.jsx';
 import Section from './Section.jsx';
 import TrendSection from './TrendSection.jsx';
 
-// What the app has learned (Guide 2.3). Observation mode (the first weeks) shows how far along it is and no verdict:
-// days observed, days to go, and the usual spending. Judgement mode adds the trend, the habits and, when today looks
-// different, a short note. Wording stays descriptive throughout.
 export default function BehaviorBody({ data }) {
   const { mode, daysObserved, daysUntilJudgment, confidence, baselines, habits, trend, todayUnusual } = data;
   const judging = mode === 'JUDGMENT';

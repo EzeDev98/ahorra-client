@@ -1,14 +1,10 @@
+// Frame for a form screen: back button, step indicator, title, fields and actions.
 import { ArrowLeft } from 'lucide-react';
 import './FormScreen.css';
 import ScreenContainer from './ScreenContainer.jsx';
 import IconButton from '@shared/components/ui/IconButton.jsx';
 import { cx } from '@shared/utils/classNames.js';
 
-// Frame for a screen that is a form: back button, optional step indicator, title, description,
-// the fields (children), then the actions (footer, usually block Buttons).
-// Pass onSubmit and the body becomes a <form> (Enter submits; use a Button with type="submit").
-// Without onSubmit the body is a plain <div>. step is a slot for <StepIndicator />. hero is a slot above the title
-// (an illustration or large emoji); screens that do not pass it are unchanged.
 export default function FormScreen({
   title,
   description,

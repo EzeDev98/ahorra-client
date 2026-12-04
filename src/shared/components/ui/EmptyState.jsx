@@ -1,7 +1,7 @@
+// The message shown when a list has nothing in it.
 import './EmptyState.css';
 import { cx } from '@shared/utils/classNames.js';
 
-// icon: a lucide-react component (optional). action: a slot for a Button.
 export default function EmptyState({ icon: Icon, title, description, action, className }) {
   return (
     <div className={cx('ui-empty', className)}>

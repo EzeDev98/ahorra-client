@@ -1,4 +1,3 @@
-/* The install screens sit inside one card. FormScreen's group becomes the card, so the back button stays in the bar above. */
 .install-card .ui-screen__inner { padding-bottom: var(--gutter); }
 
 .install-card .ui-screen__group {
@@ -11,11 +10,9 @@
 
 .install-card .ui-form-screen__body { padding-bottom: 0; }
 
-/* Inside the card, inner cards and the banner take the page colour so they stand apart from it. */
 .install-card .ui-card,
 .install-card .ui-banner { background: var(--color-bg); }
 
-/* Hero: the phone with an arrow entering it. */
 .install__feed {
   display: flex;
   align-items: center;
@@ -41,7 +38,6 @@
   animation: install-feed var(--motion-loop) ease-in infinite;
 }
 
-/* Hero for "You're all set!": one large emoji, no tile. */
 .install__hero {
   display: grid;
   place-items: center;
@@ -109,7 +105,6 @@
   100% { transform: none; }
 }
 
-/* Reduced motion: the card and steps are simply there, and the arrow rests beside the phone. */
 @media (prefers-reduced-motion: reduce) {
   .install-card .ui-screen__group,
   .install__step,

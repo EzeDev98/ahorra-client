@@ -1,3 +1,4 @@
+// The Register screen: two steps on one route, then on to phone verification.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ApiError } from '@core/http/httpClient.js';
@@ -9,10 +10,8 @@ import PersonalStep from './PersonalStep.jsx';
 import { GENERIC_ERROR } from './registerContent.js';
 import { INITIAL_VALUES, cleanPhone, toRequestBody, validateAccount, validatePersonal } from './registerRules.js';
 
-// How far the form slides when the step changes, in pixels. Same as the screen transitions; reduced motion keeps a fade.
 const SLIDE_PX = 16;
 
-// The server's 409 messages name what is already taken. Show each one under the field it is about.
 function conflictField(message) {
   const text = message.toLowerCase();
   if (text.includes('phone')) return 'phoneNumber';
@@ -21,10 +20,6 @@ function conflictField(message) {
   return null;
 }
 
-// Route "/register". Two steps on one route: personal details, then the account. Going back to step 1 keeps what
-// was typed. On success the phone number is kept for the verify screen and Register is replaced in the history,
-// because the account now exists.
-// backTo: Welcome. verifyPhoneTo: the verify-phone screen. Passed in so this file holds no path.
 export default function Register({ backTo, verifyPhoneTo }) {
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
@@ -37,7 +32,6 @@ export default function Register({ backTo, verifyPhoneTo }) {
   const stage = useRef(null);
   const previousStep = useRef(step);
 
-  // The new step arrives with a short slide and fade, before it is first painted.
   useLayoutEffect(() => {
     if (previousStep.current === step) return;
     const direction = step > previousStep.current ? 1 : -1;
@@ -46,7 +40,6 @@ export default function Register({ backTo, verifyPhoneTo }) {
     run(stage.current, [{ opacity: 0, transform: `translateX(${direction * SLIDE_PX}px)` }, { opacity: 1, transform: 'none' }]);
   }, [step]);
 
-  // After a failed attempt, move focus to the first field that is wrong.
   useEffect(() => {
     if (focusTick) stage.current?.querySelector('[aria-invalid="true"]')?.focus();
   }, [focusTick]);
@@ -56,7 +49,6 @@ export default function Register({ backTo, verifyPhoneTo }) {
     setFocusTick((tick) => tick + 1);
   };
 
-  // Returns the change handler for one field. Typing in a field clears that field's error.
   const onChange = (name) => (event) => {
     const { value } = event.target;
     setValues((current) => ({ ...current, [name]: value }));
@@ -89,7 +81,7 @@ export default function Register({ backTo, verifyPhoneTo }) {
       pendingVerification.set({
         phoneNumber: cleanPhone(values.phoneNumber.trim()),
         username: values.username.trim(),
-        resendAvailableAt: Date.now() + RESEND_COOLDOWN_MS, // the code has just been sent
+        resendAvailableAt: Date.now() + RESEND_COOLDOWN_MS,
       });
       navigate(verifyPhoneTo, { replace: true });
     } catch (error) {

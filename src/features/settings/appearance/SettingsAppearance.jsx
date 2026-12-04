@@ -1,3 +1,4 @@
+// The Appearance screen: light, dark or the same as the device.
 import { useSyncExternalStore } from 'react';
 import { useNavigate } from 'react-router';
 import './SettingsAppearance.css';
@@ -8,9 +9,6 @@ import { APPEARANCE_COPY } from './appearanceContent.js';
 import { themeStore } from './themeStore.js';
 import { chooseTheme } from './themeSync.js';
 
-// Route "/settings/appearance" (Step 11e). Light, dark, or the same as the device. The choice applies at once and is kept on
-// this device (themeStore). Radio is the only round shape in the app (Guide 4.4). Inner screen: top-aligned under PageHeader.
-// backTo: Settings. Passed in so this file holds no path.
 export default function SettingsAppearance({ backTo }) {
   const navigate = useNavigate();
   const mode = useSyncExternalStore(themeStore.subscribe, themeStore.get);

@@ -1,10 +1,9 @@
+// Lists the habits the server has spotted.
 import Card from '@shared/components/ui/Card.jsx';
 import { formatMoney } from '@shared/utils/formatMoney.js';
 import { BEHAVIOR_COPY } from './behaviorContent.js';
 import { formatConfidence, frequencyWords } from './behaviorFormat.js';
 
-// Habits the server has spotted: what it is, how often, the average amount, which way it is moving and how sure it is.
-// habits: { description, frequencyPerWeek, avgAmount, trendDirection, confidence }[]
 export default function HabitList({ habits }) {
   return (
     <Card>

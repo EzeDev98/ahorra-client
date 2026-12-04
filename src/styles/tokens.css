@@ -1,12 +1,6 @@
-/* Ahorra design tokens. Three layers; nothing else in the app holds a colour, size or duration.
-   1. Palette    raw values. Only layer 2 reads these.
-   2. Semantic   meaning. Light and dark are chosen here with light-dark().
-   3. Component  sizes and spacing of the building blocks. */
-
 :root {
   color-scheme: light dark;
 
-  /* ---------- 1. Palette ---------- */
   --p-ink-600: #2A4B9B;
   --p-ink-300: #8FA8F0;
   --p-white: #FFFFFF;
@@ -29,7 +23,6 @@
   --p-scrim-light: rgba(15, 18, 25, 0.32);
   --p-scrim-dark: rgba(0, 0, 0, 0.5);
 
-  /* ---------- 2. Semantic ---------- */
   --color-brand: light-dark(var(--p-ink-600), var(--p-ink-300));
   --color-on-brand: light-dark(var(--p-white), var(--p-bg-dark));
   --color-bg: light-dark(var(--p-bg-light), var(--p-bg-dark));
@@ -40,17 +33,14 @@
   --color-field-line: light-dark(var(--p-field-light), var(--p-field-dark));
   --color-focus-tint: light-dark(var(--p-focus-tint-light), var(--p-focus-tint-dark));
   --color-hover: light-dark(var(--p-hover-light), var(--p-hover-dark));
-  /* Brand at low strength: the fill behind an emoji tile. */
   --color-tile: color-mix(in srgb, var(--color-brand) 12%, transparent);
   --color-scrim: light-dark(var(--p-scrim-light), var(--p-scrim-dark));
 
-  /* Verdicts. Always paired with a word or icon, never colour alone. */
   --color-under: light-dark(var(--p-green-600), var(--p-green-300));
   --color-on-track: var(--color-text-muted);
   --color-over: light-dark(var(--p-terracotta-600), var(--p-terracotta-300));
   --color-error: light-dark(var(--p-red-600), var(--p-red-300));
 
-  /* Startup screen: always the dark page colour, whatever theme is chosen, matching the native splash (manifest background_color). */
   --color-splash-bg: var(--p-bg-dark);
   --color-splash-logo: var(--p-ink-300);
   --color-splash-text: var(--p-muted-dark);
@@ -77,17 +67,16 @@
   --motion-fly: 440ms;
   --motion-stagger: 70ms;
   --motion-reduced: 120ms;
-  --motion-reveal: 700ms;  /* start-up: the loading screen fading away over the first screen */
-  --motion-loop: 1600ms;   /* install hero: the arrow entering the phone */
-  --motion-nudge: 1400ms;  /* Get started arrow */
-  --motion-type: 1400ms;   /* onboarding demo: the typed entry */
-  --motion-hover: 120ms; /* colour fade on hover, nothing moves */
+  --motion-reveal: 700ms;
+  --motion-loop: 1600ms;
+  --motion-nudge: 1400ms;
+  --motion-type: 1400ms;
+  --motion-hover: 120ms;
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  /* ---------- 3. Component ---------- */
   --button-height: 32px;
-  --button-height-block: 42px; /* full-width buttons: easier to tap than the 32px inline size */
+  --button-height-block: 42px;
   --button-pad-x: 12px;
   --input-height: 40px;
   --icon-button-size: 32px;
@@ -114,7 +103,6 @@
   --splash-dot-size: 8px;
   --splash-dot-cycle: 1500ms;
 
-  /* Onboarding and install: emoji tiles, hero, arrows. */
   --tile-size: 40px;       --tile-emoji: 20px;
   --tile-size-sm: 32px;    --tile-emoji-sm: 16px;
   --hero-box: 72px;        --hero-emoji: 48px;
@@ -124,11 +112,9 @@
   --rise: 10px;
 }
 
-/* Settings, Appearance: force a theme. No attribute means follow the system. */
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
-/* Reduced motion: hover changes colour at once. */
 @media (prefers-reduced-motion: reduce) {
   :root { --motion-hover: 0ms; }
 }

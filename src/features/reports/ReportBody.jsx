@@ -1,3 +1,4 @@
+// One report in full: the verdict, the summary, the day against the period and the categories.
 import Verdict from '@shared/components/feedback/Verdict.jsx';
 import Card from '@shared/components/ui/Card.jsx';
 import DetailRow from '@shared/components/ui/DetailRow.jsx';
@@ -17,7 +18,6 @@ function Section({ heading, children }) {
   );
 }
 
-// Label and value rows. A value the server did not send is left out, and a section with nothing to show is left out.
 function Rows({ heading, rows }) {
   const shown = rows.filter(([, value]) => value != null);
   if (shown.length === 0) return null;
@@ -34,8 +34,6 @@ function Rows({ heading, rows }) {
   );
 }
 
-// One report in full (Guide 2.5): the verdict and summary, one insight, the day against the period, and the category lines.
-// A report with no entries (kind NO_ENTRIES) shows only its words: nothing logged is not an amount spent.
 export default function ReportBody({ report }) {
   const { kind, summary, insight, verdict, entryCount, daySpend, rollingAvgDailySpend } = report;
   const { periodSpend, baseline, incomeMax, variance, dayCategories, periodCategories } = report;

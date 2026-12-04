@@ -1,7 +1,4 @@
-// Mirrors the server's registration rules (RegistrationValidator) so mistakes show before submit.
-// The server still has the last word: its message is shown when it refuses something this file let through.
-// Each validate function returns an object of { fieldName: message } holding only the fields that are wrong.
-
+// Mirrors the server's registration rules so mistakes show before submit.
 export const MIN_PASSWORD_LENGTH = 8;
 export const MIN_AGE = 18;
 export const EARLIEST_BIRTH_DATE = '1900-01-01';
@@ -24,13 +21,11 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const isBlank = (value) => !value || !value.trim();
 const pad = (number) => String(number).padStart(2, '0');
 
-// Spaces and hyphens are typing habits, not part of the number.
 export const cleanPhone = (value) => value.replace(/[\s-]/g, '');
 
-// The latest date of birth that is 18 or over today, as yyyy-MM-dd. Used as the date picker's maximum.
 export function latestBirthDate(today = new Date()) {
   const date = new Date(today.getFullYear() - MIN_AGE, today.getMonth(), today.getDate());
-  if (date.getMonth() !== today.getMonth()) date.setDate(0); // 29 February, in a year that has none
+  if (date.getMonth() !== today.getMonth()) date.setDate(0);
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
@@ -45,7 +40,6 @@ function dateOfBirthError(value, today = new Date()) {
   const real = date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
   if (!real || year < 1900) return 'Enter a real date of birth.';
 
-  // Whole years completed, counted the way the server does.
   const thisMonth = today.getMonth() + 1;
   let age = today.getFullYear() - year;
   if (thisMonth < month || (thisMonth === month && today.getDate() < day)) age -= 1;
@@ -85,7 +79,6 @@ export function validateAccount(values) {
   return errors;
 }
 
-// The POST /register-user body. Text is trimmed; passwords are sent exactly as typed; an empty middle name is left out.
 export function toRequestBody(values) {
   const middleName = values.middleName.trim();
   return {

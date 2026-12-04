@@ -1,7 +1,7 @@
-// Where the session lives between launches. The only file that touches storage, so moving it is a one-file change.
+// Where the session is kept between launches. The only file that touches storage for it.
 const KEY = 'ahorra.session';
 
-let cache; // undefined = not read yet, null = no session
+let cache;
 
 function read() {
   try {
@@ -18,7 +18,6 @@ export const tokenStore = {
     return cache;
   },
 
-  // Forces a fresh read from storage (another tab may have changed it).
   reload() {
     cache = undefined;
     return this.get();
@@ -29,7 +28,6 @@ export const tokenStore = {
     try {
       localStorage.setItem(KEY, JSON.stringify(session));
     } catch {
-      // Storage unavailable: the session lasts until this page closes.
     }
   },
 
@@ -38,11 +36,9 @@ export const tokenStore = {
     try {
       localStorage.removeItem(KEY);
     } catch {
-      // Storage unavailable: nothing to remove.
     }
   },
 
-  // Calls listener when another tab or window changes the stored session. Returns an unsubscribe function.
   onExternalChange(listener) {
     const handler = (event) => {
       if (event.key !== KEY && event.key !== null) return;

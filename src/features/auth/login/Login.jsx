@@ -1,3 +1,4 @@
+// The Login screen: username and password, then the startup decision says where to land.
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import './Login.css';
@@ -17,12 +18,10 @@ import TextLink from '@shared/components/ui/TextLink.jsx';
 import { DESCRIPTION, GENERIC_ERROR, LABELS, MFA, SESSION_ENDED, TITLE, WRONG_CREDENTIALS } from './loginContent.js';
 import { UNVERIFIED_MESSAGE, validateLogin } from './loginRules.js';
 
-// What went wrong, as something the screen can show: { kind: 'message' | 'unverified' | 'mfa', text, canVerify? }.
 function problemFrom(error, username) {
   if (!(error instanceof ApiError)) return { kind: 'message', text: GENERIC_ERROR };
 
   if (!error.isNetwork && !error.isRateLimited && UNVERIFIED_MESSAGE.test(error.message)) {
-    // Verification can only be picked up again if this device knows the phone number (set when registering here).
     const pending = pendingVerification.get();
     const canVerify = pending?.username?.toLowerCase() === username.toLowerCase();
     return { kind: 'unverified', text: error.message, canVerify };
@@ -32,16 +31,10 @@ function problemFrom(error, username) {
   return { kind: 'message', text: error.message };
 }
 
-// Route "/login". Username and password (decision D7). On success the tokens are stored and the startup routing
-// decision (Plan 5e) says where the person lands: Unlock, the income setup, or Home.
-// welcomeTo: Back. forgotPasswordTo: the reset flow. verifyPhoneTo: an unverified account carries on there.
-// homeTo: where to land if the routing decision cannot be made.
-// resolveDestination(): async, returns the path the person must be on (or null). Passed in so this file imports
-// nothing from the app layer and holds no path. After verifying a phone, the username arrives in the navigation state.
 export default function Login({ welcomeTo, forgotPasswordTo, verifyPhoneTo, homeTo, resolveDestination }) {
   const navigate = useNavigate();
   const { state } = useLocation();
-  const [endedReason] = useState(sessionManager.getEndedReason); // why the last session ended, if it did on its own
+  const [endedReason] = useState(sessionManager.getEndedReason);
   const [values, setValues] = useState({ username: state?.username ?? '', password: '' });
   const [errors, setErrors] = useState({});
   const [problem, setProblem] = useState(null);
@@ -50,7 +43,7 @@ export default function Login({ welcomeTo, forgotPasswordTo, verifyPhoneTo, home
 
   const stage = useRef(null);
   const passwordInput = useRef(null);
-  const focusTarget = useRef('invalid'); // 'invalid' (first wrong field) or 'password'
+  const focusTarget = useRef('invalid');
 
   useEffect(() => {
     if (!focusTick) return;
@@ -100,7 +93,6 @@ export default function Login({ welcomeTo, forgotPasswordTo, verifyPhoneTo, home
       return;
     }
 
-    // Signed in. Any half-finished verification no longer matters; the button stays busy while the destination is found.
     pendingVerification.clear();
     let destination = null;
     try {
@@ -108,7 +100,6 @@ export default function Login({ welcomeTo, forgotPasswordTo, verifyPhoneTo, home
     } catch {
       destination = null;
     }
-    // The server's saved theme applies before the first signed-in screen (a reinstalled device starts without it).
     await Promise.race([confirmTheme(), new Promise((resolve) => setTimeout(resolve, 800))]);
     navigate(destination ?? homeTo, { replace: true });
   };

@@ -1,3 +1,4 @@
+// Gallery section for the layout components.
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { Row, Sample, Section } from '../Section.jsx';

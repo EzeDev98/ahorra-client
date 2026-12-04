@@ -1,4 +1,4 @@
-// All Settings, Security copy lives here, so changing a word never means touching the screen.
+// All the words on the Security settings screen.
 export const TITLE = 'Security';
 
 export const LOCK = {

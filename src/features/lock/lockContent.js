@@ -1,4 +1,4 @@
-// All app-lock offer copy lives here, so changing a word never means touching the screen.
+// All the words on the app-lock screens.
 export const LOCK_OFFER = {
   title: 'Lock Ahorra with a PIN?',
   description:
@@ -18,7 +18,6 @@ export const UNLOCK = {
   generic: 'Something went wrong. Please try again.',
 };
 
-// Set PIN and Change PIN. A description may be a function of the PIN length.
 export const PIN_FLOW = {
   label: 'PIN',
   mismatch: 'The PINs do not match. Try again.',

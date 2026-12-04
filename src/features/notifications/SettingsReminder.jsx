@@ -1,3 +1,4 @@
+// The Daily reminder settings screen.
 import { useNavigate } from 'react-router';
 import './SettingsReminder.css';
 import PageHeader from '@shared/components/layout/PageHeader.jsx';
@@ -7,10 +8,6 @@ import InfoBanner from '@shared/components/ui/InfoBanner.jsx';
 import { REMINDER_COPY } from './reminderContent.js';
 import useReminder from './useReminder.js';
 
-// Route "/settings/reminder" (Steps 12a, 12b). The one daily nudge (Guide 8.3): a checkbox, with the reason beside it. The
-// permission question appears only when the person ticks the box, never at launch. When push cannot work here, or
-// notifications are blocked, the box is off and a banner says why. Inner screen: top-aligned under PageHeader (Guide 4.8).
-// backTo: Settings. Passed in so this file holds no path.
 export default function SettingsReminder({ backTo }) {
   const navigate = useNavigate();
   const { status, busy, failed, turnOn, turnOff } = useReminder();

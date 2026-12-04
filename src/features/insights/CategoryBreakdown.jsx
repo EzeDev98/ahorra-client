@@ -1,12 +1,10 @@
+// Shows where the period's spend went, by category, largest first.
 import Bar from '@shared/components/ui/Bar.jsx';
 import Card from '@shared/components/ui/Card.jsx';
 import { formatMoney } from '@shared/utils/formatMoney.js';
 import { formatPercent } from '@features/reports/reportFormat.js';
 import { INSIGHTS_COPY } from './insightsContent.js';
 
-// Where the period's spend went, largest first as the server sends it: the amount, a bar for the share of the spend, and
-// the share in words with how much of the excess the category accounts for (only when above zero).
-// categories: { categoryId, categoryName, amount, shareOfSpendPercent, attributedExcess }[]
 export default function CategoryBreakdown({ categories }) {
   return (
     <Card>

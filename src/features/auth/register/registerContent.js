@@ -1,4 +1,4 @@
-// All Register copy lives here, so changing a word never means touching the screens.
+// All the words on the Register screens.
 export const STEP_COUNT = 2;
 
 export const PERSONAL = {

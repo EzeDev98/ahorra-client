@@ -1,4 +1,3 @@
-/* Always the dark page colour: it continues the native splash (manifest background_color), so the start never flashes. The fade to the first screen then lands on whatever theme is chosen. */
 .loading-screen {
   position: fixed;
   inset: 0;
@@ -39,7 +38,6 @@
   animation: loading-dot var(--splash-dot-cycle) var(--ease-standard) infinite;
 }
 
-/* --loader-phase puts the dots on a shared clock (see LoadingScreen.jsx), so the copy in index.html and this one pulse in step. */
 .loading-screen__dot:nth-child(1) { animation-delay: var(--loader-phase, 0ms); }
 .loading-screen__dot:nth-child(2) { animation-delay: calc(var(--loader-phase, 0ms) + var(--splash-dot-cycle) / 3); }
 .loading-screen__dot:nth-child(3) { animation-delay: calc(var(--loader-phase, 0ms) + var(--splash-dot-cycle) * 2 / 3); }
@@ -57,7 +55,6 @@
   }
 }
 
-/* Reduced motion: the dots stay still. */
 @media (prefers-reduced-motion: reduce) {
   .loading-screen__dot {
     animation: none;
@@ -65,8 +62,6 @@
   }
 }
 
-/* For a route guard that is waiting. Same look, but below the connection notice and toasts instead of over them. */
-/* A page cover appears mid-session, over a themed app, so it takes the chosen theme instead of the dark start look. */
 .loading-screen--page { z-index: 1; background: var(--color-bg); }
 .loading-screen--page .loading-screen__logo {
   inline-size: var(--splash-logo-size-page);

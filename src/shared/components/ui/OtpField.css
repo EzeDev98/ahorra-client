@@ -30,14 +30,11 @@
   cursor: not-allowed;
 }
 
-/* Focusing a box selects its digit so typing replaces it. The selection itself is not drawn. */
 .ui-otp__box::selection {
   background: transparent;
   color: inherit;
 }
 
-/* A PIN shows dots. A password input would do that, but phone keyboards then ignore the numeric hint and switch to
-   letters after every digit, so the box stays a text input and the digit is hidden by the browser's text security. */
 .ui-otp__box--masked {
   -webkit-text-security: disc;
   text-security: disc;

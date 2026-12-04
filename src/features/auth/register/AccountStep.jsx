@@ -1,3 +1,4 @@
+// Registration step 2 of 2: how the person signs in.
 import FormScreen from '@shared/components/layout/FormScreen.jsx';
 import StepIndicator from '@shared/components/layout/StepIndicator.jsx';
 import Button from '@shared/components/ui/Button.jsx';
@@ -7,7 +8,6 @@ import PasswordField from '@shared/components/ui/PasswordField.jsx';
 import TextField from '@shared/components/ui/TextField.jsx';
 import { ACCOUNT, HINTS, LABELS, STEP_COUNT } from './registerContent.js';
 
-// Step 2 of 2: how the person signs in. formError is a problem that belongs to no single field.
 export default function AccountStep({ values, errors, formError, busy, onChange, onSubmit, onBack }) {
   return (
     <FormScreen

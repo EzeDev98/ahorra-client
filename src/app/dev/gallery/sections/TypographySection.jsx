@@ -1,3 +1,4 @@
+// Gallery section for text sizes and colours.
 import { Sample, Section } from '../Section.jsx';
 
 const SCALE = [

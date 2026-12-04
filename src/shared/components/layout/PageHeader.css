@@ -6,7 +6,6 @@
   height: var(--bar-height);
 }
 
-/* Pulls the icon's edge in line with the text below. */
 .ui-page-header__back { margin-inline-start: calc(var(--gap) / -2); }
 
 .ui-page-header__title {

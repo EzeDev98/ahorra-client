@@ -1,3 +1,4 @@
+// Registration step 1 of 2: who the person is.
 import FormScreen from '@shared/components/layout/FormScreen.jsx';
 import StepIndicator from '@shared/components/layout/StepIndicator.jsx';
 import Button from '@shared/components/ui/Button.jsx';
@@ -6,7 +7,6 @@ import TextField from '@shared/components/ui/TextField.jsx';
 import { HINTS, LABELS, PERSONAL, STEP_COUNT } from './registerContent.js';
 import { EARLIEST_BIRTH_DATE, latestBirthDate } from './registerRules.js';
 
-// Step 1 of 2: who the person is. onChange(name) returns the change handler for that field.
 export default function PersonalStep({ values, errors, onChange, onSubmit, onBack }) {
   return (
     <FormScreen

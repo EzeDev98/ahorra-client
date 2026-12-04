@@ -1,11 +1,9 @@
+// One choice from a short list, shown as chips.
 import { useId } from 'react';
 import './ChipSelect.css';
 import { useFormField } from './formFieldContext.js';
 import { cx } from '@shared/utils/classNames.js';
 
-// One choice from a short list, shown as chips. The selected chip is filled; the rest are outlined.
-// options: [{ value, label }]. value: the selected value. onChange(value): the new value, not the event.
-// Built on native radio inputs, so arrow keys, focus and screen readers work as they do for any radio group.
 export default function ChipSelect({ name, options, value, onChange, disabled = false, className }) {
   const field = useFormField();
   const fallbackName = useId();

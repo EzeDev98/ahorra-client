@@ -1,3 +1,4 @@
+// The Onboarding screen, the first screen in a browser tab.
 import { ArrowRight } from 'lucide-react';
 import { Navigate, useNavigate } from 'react-router';
 import './Onboarding.css';
@@ -9,9 +10,6 @@ import Card from '@shared/components/ui/Card.jsx';
 import EmojiTile from '@shared/components/ui/EmojiTile.jsx';
 import { DEMO, FEATURES, HEADLINE, SUBLINE } from './onboardingContent.js';
 
-// Route "/". The first screen in a browser tab. Already installed: straight on to Welcome.
-// installTo, welcomeTo: where "Get started" and the installed redirect lead. Passed in so this file holds no path
-// (Step 5 supplies them from routes.js).
 export default function Onboarding({ installTo, welcomeTo }) {
   const navigate = useNavigate();
 

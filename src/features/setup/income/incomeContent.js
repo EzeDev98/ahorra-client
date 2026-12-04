@@ -1,4 +1,4 @@
-// All income-setup copy lives here, so changing a word never means touching the screen.
+// All the words on the income setup screen.
 export const INCOME = {
   title: 'What do you earn?',
   description: 'A rough range is enough. Ahorra compares your spending with the lower end of it.',

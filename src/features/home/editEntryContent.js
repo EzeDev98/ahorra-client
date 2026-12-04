@@ -1,4 +1,4 @@
-// All edit-sheet copy lives here, so changing a word never means touching the component.
+// All the words in the edit sheet.
 import { FLOW_LABEL } from './pendingContent.js';
 
 export const SHEET = {
@@ -31,11 +31,9 @@ export const ERRORS = {
   date: 'Pick a date.',
 };
 
-// The server's limits for the confirm body (ConfirmRequest).
 export const MAX_ITEMS = 50;
 export const VENDOR_MAX = 255;
 
-// The two-step discard inside the sheet: ask first, so a stray tap never throws an entry away.
 export const DISCARD = {
   open: 'Discard entry',
   question: 'Discard this entry?',

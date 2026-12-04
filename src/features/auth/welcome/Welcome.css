@@ -1,4 +1,3 @@
-/* The logo, text and both buttons are one group, centred by the shared layout. */
 .welcome__body {
   text-align: center;
   display: flex;

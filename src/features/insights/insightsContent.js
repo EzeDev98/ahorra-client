@@ -1,4 +1,4 @@
-// All Insights copy lives here, so changing a word never means touching the screen.
+// All the words on the Insights screen.
 export const INSIGHTS_COPY = {
   title: 'Insights',
   sectionPeriod: 'This period',
@@ -22,7 +22,6 @@ export const INSIGHTS_COPY = {
   retry: 'Try again',
 };
 
-// The Plan section at the top of Insights (Step 19). Plain words, no verdicts.
 export const PLAN_COPY = {
   heading: 'Your plan',
   starter: 'A starting point: your income baseline split 50/30/20, a common rule of thumb. It does not know your life yet.',

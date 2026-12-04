@@ -1,3 +1,4 @@
+// The About screen: the app name, its version and the legal documents.
 import { useNavigate } from 'react-router';
 import './SettingsAbout.css';
 import PageHeader from '@shared/components/layout/PageHeader.jsx';
@@ -6,9 +7,6 @@ import Card from '@shared/components/ui/Card.jsx';
 import DetailRow from '@shared/components/ui/DetailRow.jsx';
 import { ABOUT_COPY } from './aboutContent.js';
 
-// Route "/settings/about" (Step 11f). The app name, its version, and the legal documents. Static: no data, so no loading or
-// error states. Inner screen: top-aligned under PageHeader (Guide 4.8).
-// backTo: Settings. Passed in so this file holds no path.
 export default function SettingsAbout({ backTo }) {
   const navigate = useNavigate();
 

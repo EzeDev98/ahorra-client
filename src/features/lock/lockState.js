@@ -1,4 +1,4 @@
-// Whether the app is locked right now. autoLock.js decides when it locks (Step 8d); Unlock.jsx unlocks it.
+// Holds whether the app is locked right now.
 let locked = false;
 const listeners = new Set();
 

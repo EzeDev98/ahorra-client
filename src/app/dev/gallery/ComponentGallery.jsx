@@ -1,3 +1,4 @@
+// Development screen that shows every design-system component in every state.
 import { useEffect, useState } from 'react';
 import './gallery.css';
 import ButtonsSection from './sections/ButtonsSection.jsx';
@@ -16,7 +17,6 @@ const THEMES = [
   { value: 'dark', label: 'Dark' },
 ];
 
-// Dev only (see App.jsx). Every design-system component in every state, in light and dark.
 export default function ComponentGallery() {
   const [theme, setTheme] = useState('system');
 

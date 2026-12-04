@@ -1,3 +1,4 @@
+// One bill in the fixed obligations list.
 import { X } from 'lucide-react';
 import AmountField from '@shared/components/ui/AmountField.jsx';
 import Card from '@shared/components/ui/Card.jsx';
@@ -8,8 +9,6 @@ import TextField from '@shared/components/ui/TextField.jsx';
 import { HINTS, LABELS, OTHER_LABEL } from './obligationsContent.js';
 import { CADENCES, MAX_NAME_LENGTH } from './obligationsRules.js';
 
-// One bill in the list. A bill added from a suggestion shows its name as the title; an "Other" bill asks for one.
-// onChange(rowKey, patch) changes some fields. onRemove(row, listItemElement) lets the form animate the row out first.
 export default function ObligationRow({ row, errors = {}, disabled = false, onChange, onRemove }) {
   const title = row.name.trim() || OTHER_LABEL;
 

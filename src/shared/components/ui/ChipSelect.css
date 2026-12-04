@@ -15,7 +15,6 @@
   cursor: not-allowed;
 }
 
-/* The real input sits invisibly over the chip, so it keeps focus, keyboard and screen-reader behaviour. */
 .ui-chip__input {
   position: absolute;
   inset: 0;

@@ -1,3 +1,4 @@
+// First-run setup, step 1 of 2: the income period and range.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
@@ -17,14 +18,8 @@ import TextField from '@shared/components/ui/TextField.jsx';
 import { GENERIC_ERROR, HINTS, INCOME, LABELS } from './incomeContent.js';
 import { PERIODS, periodNoun, toRequestBody, valuesFromIncome, validateIncome } from './incomeRules.js';
 
-// How far the custom-length field slides in, in pixels. Same as the other screens; reduced motion keeps a fade.
 const SLIDE_PX = 16;
 
-// Route "/setup/income". Step 1 of 2 of first-run setup: the period, then the lowest and highest income for it.
-// The lower bound becomes the baseline Ahorra judges spending against (Guide 2.2).
-// There is no Back: before setup there is nowhere meaningful to go back to.
-// Coming back from the next screen shows what was saved, and saving again the same day corrects it in place.
-// nextTo: the fixed-obligations screen. Passed in so this file holds no path.
 export default function SetupIncome({ nextTo }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -39,18 +34,15 @@ export default function SetupIncome({ nextTo }) {
   const custom = values.periodType === 'CUSTOM';
   const noun = periodNoun(values.periodType);
 
-  // The length field arrives with a short slide and fade, before it is first painted.
   useLayoutEffect(() => {
     if (!custom || !lengthField.current) return;
     run(lengthField.current, [{ opacity: 0, transform: `translateY(${-SLIDE_PX}px)` }, { opacity: 1, transform: 'none' }]);
   }, [custom]);
 
-  // After a failed attempt, move focus to the first field that is wrong.
   useEffect(() => {
     if (focusTick) stage.current?.querySelector('[aria-invalid="true"]')?.focus();
   }, [focusTick]);
 
-  // Changing a field clears that field's error. Changing the period also clears a stale length error.
   const setField = (name, value) => {
     setValues((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: undefined, ...(name === 'periodType' ? { periodLength: undefined } : {}) }));
@@ -71,8 +63,6 @@ export default function SetupIncome({ nextTo }) {
     setBusy(true);
     try {
       const income = await incomeApi.set(toRequestBody(values));
-      // SetupGuard reads this same query, so write the result before moving on: the next screen never waits for it
-      // and is never bounced back here. Whatever was derived from the old income is stale now.
       queryClient.setQueryData(queryKeys.income.current(), income);
       queryClient.invalidateQueries({ queryKey: queryKeys.income.all, predicate: (query) => query.queryKey[1] !== 'current' });
       queryClient.invalidateQueries({ queryKey: queryKeys.report.all });

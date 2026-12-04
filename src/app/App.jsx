@@ -1,3 +1,4 @@
+// The app shell: network gate, startup gate, toasts, router and the update prompt.
 import { BrowserRouter } from 'react-router';
 import NetworkGate from '@shared/components/feedback/NetworkGate.jsx';
 import ToastProvider from '@shared/components/ui/ToastProvider.jsx';

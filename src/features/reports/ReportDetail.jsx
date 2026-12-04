@@ -1,3 +1,4 @@
+// The screen for one day's report.
 import { FileText } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router';
 import './Report.css';
@@ -12,9 +13,6 @@ import { DETAIL_COPY } from './reportDetailContent.js';
 import { reportDateLong } from './reportDate.js';
 import useReportDetail from './useReportDetail.js';
 
-// Route "/reports/:date" (Step 10c). One day's report (GET /report/daily/{date}). Inner screen: top-aligned under PageHeader
-// (Guide 4.8). The title is the date; the body is ReportBody.
-// backTo: the Reports list. Passed in so this file holds no path.
 export default function ReportDetail({ backTo }) {
   const navigate = useNavigate();
   const { date } = useParams();

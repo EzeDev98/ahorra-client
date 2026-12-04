@@ -1,3 +1,4 @@
+// Gallery section for modals, sheets, drawers and toasts.
 import { useState } from 'react';
 import { Row, Section } from '../Section.jsx';
 import AmountField from '@shared/components/ui/AmountField.jsx';

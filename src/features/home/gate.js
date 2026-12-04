@@ -1,15 +1,11 @@
+// Turns the day status into the words Home shows about the day gate.
 import { GATE_COPY } from './gateContent.js';
 
-// What Home says about the day gate (Guide 7.7), as plain functions of what GET /day/status returned.
-// Nothing here knows about the screen. The server decides whether the day is gated; this only words it.
-
-const TIME = /^(\d{1,2}):(\d{2})/; // "22:00" or "22:00:00"
-const DAY = /^(\d{4})-(\d{2})-(\d{2})/; // "2026-10-01"
+const TIME = /^(\d{1,2}):(\d{2})/;
+const DAY = /^(\d{4})-(\d{2})-(\d{2})/;
 const MS_PER_DAY = 86_400_000;
-const RECHECK_DELAY_MS = 2000; // a moment past the gate time, so the server's own clock has crossed it too
+const RECHECK_DELAY_MS = 2000;
 
-// "22:00" reads "10 pm", "07:30" reads "7:30 am". Always a 12-hour clock, the way people say the time out loud.
-// locale is for tests; the device's language is used otherwise.
 export function friendlyTime(hardGateTime, locale) {
   const match = TIME.exec(hardGateTime ?? '');
   if (!match) return null;
@@ -20,8 +16,6 @@ export function friendlyTime(hardGateTime, locale) {
   return parts.map((item) => item.value).join('');
 }
 
-// "2026-09-30" reads "yesterday" the next day, a weekday name for the rest of that week, and a date after that
-// ("28 September", with the year only when it is not this year). Dates are read as the device's own calendar days.
 export function friendlyDay(day, now = new Date(), locale) {
   const match = DAY.exec(day ?? '');
   if (!match) return null;
@@ -35,7 +29,6 @@ export function friendlyDay(day, now = new Date(), locale) {
   return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', ...year }).format(date);
 }
 
-// The words for the gate note, or null when the day is not gated.
 export function gateNote(status, now = new Date(), locale) {
   if (!status?.gated) return null;
   if (status.reason === 'HARD_GATE_TODAY') return GATE_COPY.hardGate(friendlyTime(status.hardGateTime, locale));
@@ -45,8 +38,6 @@ export function gateNote(status, now = new Date(), locale) {
   return GATE_COPY.generic;
 }
 
-// How long until the next time the server's hard gate starts (today's, or tomorrow's once today's has passed),
-// or null when hardGateTime cannot be read. The device clock only decides when to ask again; the server decides.
 export function msUntilGate(hardGateTime, now = new Date()) {
   const match = TIME.exec(hardGateTime ?? '');
   if (!match) return null;

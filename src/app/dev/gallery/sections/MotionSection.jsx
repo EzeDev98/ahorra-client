@@ -1,3 +1,4 @@
+// Gallery section for the motion helpers.
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Row, Sample, Section } from '../Section.jsx';

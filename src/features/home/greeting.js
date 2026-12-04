@@ -1,13 +1,10 @@
-// The greeting above the input (Guide 7.3). Fixed rules on the device clock, never AI, so it never flickers.
-// It only greets: it never mentions the verdict and never praises or warns about spending.
-
+// Chooses the greeting from the device clock and the person's name.
 const FALLBACK_NAME = 'there';
 
-// month is 0 to 11, as in Date.getMonth(). Easter and Eid are left out: their dates move every year.
 const OCCASIONS = [
   { month: 0, day: 1, words: 'Happy New Year' },
   { month: 11, day: 25, words: 'Merry Christmas' },
-  { month: 9, day: 1, words: 'Happy Independence Day' }, // Nigeria, 1 October
+  { month: 9, day: 1, words: 'Happy Independence Day' },
 ];
 
 function titleFor(hour, name) {
@@ -17,10 +14,9 @@ function titleFor(hour, name) {
   return `Good evening, ${name}`;
 }
 
-// First match wins: occasion, observation mode, day of the week, season, otherwise empty.
 function subtitleFor({ now, mode, daysObserved }) {
   const month = now.getMonth();
-  const weekday = now.getDay(); // 0 is Sunday
+  const weekday = now.getDay();
 
   const occasion = OCCASIONS.find((item) => item.month === month && item.day === now.getDate());
   if (occasion) return occasion.words;
@@ -33,8 +29,6 @@ function subtitleFor({ now, mode, daysObserved }) {
   return '';
 }
 
-// name: the first name (blank or missing reads "there"). now: a Date, the device clock.
-// mode and daysObserved: from GET /behavior/overview ('OBSERVATION' | 'JUDGMENT', and the number of closed days).
 export function greeting({ name, now = new Date(), mode, daysObserved = 0 }) {
   return {
     title: titleFor(now.getHours(), name?.trim() || FALLBACK_NAME),

@@ -1,3 +1,4 @@
+// The stack of pending cards under the input, animated as cards arrive and leave.
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { flip, run } from '@core/motion/motion.js';
@@ -11,19 +12,16 @@ import { flyFromBell, flyToBell, pulseBell } from './flyToBell.js';
 import { parkedEntries } from './parkedEntries.js';
 import { STACK_COPY } from './pendingContent.js';
 
-// A new card enters from just above with a short slide and fade (Guide 7.4).
 const ENTER = [
   { opacity: 0, transform: 'translateY(-12px) scale(.98)' },
   { opacity: 1, transform: 'none' },
 ];
 
-// A confirmed card fades and shrinks a little where it stands; the cards beneath then glide up (Guide 7.4).
 const LEAVE = [
   { opacity: 1, transform: 'none' },
   { opacity: 0, transform: 'scale(.96)' },
 ];
 
-// A blocked swipe shakes the gate note: a short wiggle sideways and back (Guide 7.7).
 const SHAKE = [
   { transform: 'translateX(0)' },
   { transform: 'translateX(-6px)' },
@@ -31,28 +29,20 @@ const SHAKE = [
   { transform: 'translateX(0)' },
 ];
 
-// The cards under the input line. It holds the list it is showing, so a change can go through flip(): the cards that
-// stay glide to their new places while a new one slides in. The server sends oldest first; the newest shows on top.
-// Cards already waiting when the list first arrives just appear; only ones that arrive later animate.
-// loadFailed: the first load of the list failed, so there is nothing to show yet. The notice offers onRetry and shows
-// busy while retrying. A failed refresh after a good load keeps the last list on screen instead.
-// gated and note (Step 9l): while the day is gated the note sits above the cards in the words of note, Later is off and a
-// swipe that would park a card springs back and shakes the note. The note comes and goes through flip() too, so the
-// cards glide down and up around it instead of jumping.
 export default function PendingStack({ entries, gated, note, loadFailed, retrying, onRetry }) {
   const list = useRef(null);
   const [shown, setShown] = useState([]);
-  const known = useRef(null); // ids the list has shown; null until the first answer arrives
+  const known = useRef(null);
   const confirmEntry = useConfirmEntry();
   const discardEntry = useDiscardEntry();
-  const inFlight = useRef(new Set()); // ids being confirmed right now, so a second tap does nothing
-  const [confirming, setConfirming] = useState([]); // the same ids, for showing the busy state
-  const [discarding, setDiscarding] = useState([]); // ids being discarded right now
-  const [editing, setEditing] = useState(null); // the entry the edit sheet shows; kept while the sheet closes
+  const inFlight = useRef(new Set());
+  const [confirming, setConfirming] = useState([]);
+  const [discarding, setDiscarding] = useState([]);
+  const [editing, setEditing] = useState(null);
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [sheetKey, setSheetKey] = useState(0); // new at every opening, so the form starts from the entry again
+  const [sheetKey, setSheetKey] = useState(0);
   const noteRef = useRef(null);
-  const [noteText, setNoteText] = useState(null); // the words the note shows; changes go through flip() below
+  const [noteText, setNoteText] = useState(null);
 
   const edit = (entry) => {
     setEditing(entry);
@@ -69,22 +59,19 @@ export default function PendingStack({ entries, gated, note, loadFailed, retryin
     const confirmed = await confirmEntry(
       entry,
       () => {
-        setSheetOpen(false); // closes the edit sheet when it started this confirm
+        setSheetOpen(false);
         const card = list.current?.querySelector(`[data-entry-id="${CSS.escape(id)}"]`);
         return card ? run(card, LEAVE, { fill: 'forwards' }) : undefined;
       },
       { edits, onError },
     );
 
-    // A confirmed card is removed from the list by the effect below; only a failed one needs its button back.
     if (!confirmed) {
       inFlight.current.delete(id);
       setConfirming((current) => current.filter((item) => item !== id));
     }
   };
 
-  // Discard, from the edit sheet: the card fades out like a confirmed one and a toast offers Undo. It is allowed while the
-  // day is gated, because it is how a wrong entry stops blocking the day.
   const discard = async (entry, onError) => {
     const id = String(entry.id);
     if (inFlight.current.has(id)) return;
@@ -107,8 +94,6 @@ export default function PendingStack({ entries, gated, note, loadFailed, retryin
     }
   };
 
-  // Later, by button or by swipe (9i): the card flies into the bell and leaves the list at once, so the cards beneath glide
-  // up while it travels. The bell counts it, and pulses, when it arrives.
   const later = (entry) => {
     const id = String(entry.id);
     if (gated || parkedEntries.getSnapshot().parked.has(id)) return;
@@ -126,7 +111,6 @@ export default function PendingStack({ entries, gated, note, loadFailed, retryin
     if (noteRef.current) run(noteRef.current, SHAKE, { duration: 'base', ease: 'standard' });
   };
 
-  // The note appears and disappears with the gate; the cards around it glide to their new places.
   useEffect(() => {
     let cancelled = false;
     queueMicrotask(() => {
@@ -138,8 +122,6 @@ export default function PendingStack({ entries, gated, note, loadFailed, retryin
     };
   }, [note]);
 
-  // A card can be dragged in any direction, which on a touch screen fights scrolling. So a card only claims the gesture
-  // when the list does not scroll; when it does, up and down scroll the list and only sideways drags park a card.
   useEffect(() => {
     const element = list.current;
     if (!element) return undefined;
@@ -156,7 +138,6 @@ export default function PendingStack({ entries, gated, note, loadFailed, retryin
     if (!entries) return undefined;
     let cancelled = false;
 
-    // flushSync cannot run while React is flushing effects, so the change is applied a moment later.
     queueMicrotask(() => {
       if (cancelled || !list.current) return;
       const next = [...entries].reverse();
@@ -165,7 +146,6 @@ export default function PendingStack({ entries, gated, note, loadFailed, retryin
 
       flip(list.current, () => flushSync(() => setShown(next)));
 
-      // Cards coming back from the bell fly out of it, one after another (Guide 7.6); any other new card slides in.
       const { returning } = parkedEntries.getSnapshot();
       const bell = document.querySelector('[data-bell]');
       fresh.forEach((entry) => {
@@ -183,7 +163,6 @@ export default function PendingStack({ entries, gated, note, loadFailed, retryin
     };
   }, [entries]);
 
-  // If the entry being edited is no longer in the list (confirmed elsewhere, or the day got gated), close the sheet.
   useEffect(() => {
     if (sheetOpen && entries && editing && !entries.some((item) => String(item.id) === String(editing.id))) {
       setSheetOpen(false);

@@ -1,12 +1,6 @@
+// Records the microphone with MediaRecorder and hands back one audio Blob.
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-// Records the microphone with MediaRecorder (Step 18c). It holds the audio in memory only, and hands one Blob to
-// onComplete when recording ends, by stop() or when maxSeconds is reached. cancel() throws the recording away.
-//   recording   true from the moment the microphone is open until it is released.
-//   start()     asks for the microphone (the browser's permission question appears here, so call it from a tap) and
-//               starts recording. Rejects when the microphone cannot be used; error.name is 'NotAllowedError' when the
-//               person said no.
-// The first type the browser can record is used: Chrome and Android give webm, Safari gives mp4.
 const TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
 
 const pickType = () => TYPES.find((type) => MediaRecorder.isTypeSupported(type)) ?? '';
@@ -64,7 +58,6 @@ export default function useVoiceRecorder({ maxSeconds, onComplete }) {
     }, maxSeconds * 1000);
   }, [maxSeconds]);
 
-  // Leaving the screen releases the microphone and drops whatever was recorded.
   useEffect(
     () => () => {
       discard.current = true;

@@ -1,3 +1,4 @@
+// Every route as data: its path, its screen and the guards it needs.
 import { lazy, Suspense } from 'react';
 import Onboarding from '@features/onboarding/Onboarding.jsx';
 import VerifyPhone from "@features/auth/verification/VerifyPhone.jsx";
@@ -31,21 +32,14 @@ import Insights from '@features/insights/Insights.jsx';
 import ReportDetail from '@features/reports/ReportDetail.jsx';
 import { ROUTES, reportDetailPath } from './routes.js';
 
-// Every route as data: a path from ROUTES, the screen, and the guards it needs (see withGuards.jsx).
-//   installed       the app must be running installed, not in a browser tab (InstallGuard, Step 4e)
-//   authenticated   the person must be signed in (AuthGuard, Step 5c)
-//   unlocked        if app lock is on, the app must be unlocked first (UnlockGuard, Step 5c)
-//   setupComplete   income must already be set, or the person goes to the income setup (SetupGuard, Step 5c)
-//   firstRunOnly    a first-run screen: once setup is finished it goes to Home (FirstRunGuard, Step 7d)
-const OPEN = {}; // Onboarding, Install: reachable from a browser tab
+const OPEN = {};
 const BEFORE_SIGN_IN = { installed: true };
-const SIGNED_IN = { installed: true, authenticated: true }; // the unlock screen itself
-const FIRST_RUN = { installed: true, authenticated: true, unlocked: true }; // setup screens and Set PIN: income may not be set yet
-const SETUP_SCREEN = { ...FIRST_RUN, firstRunOnly: true }; // income, fixed obligations, the lock offer: only until setup is finished
-const IN_APP = { ...FIRST_RUN, setupComplete: true }; // every other screen in the app
+const SIGNED_IN = { installed: true, authenticated: true };
+const FIRST_RUN = { installed: true, authenticated: true, unlocked: true };
+const SETUP_SCREEN = { ...FIRST_RUN, firstRunOnly: true };
+const IN_APP = { ...FIRST_RUN, setupComplete: true };
 
 
-// Dev only. import.meta.env.DEV is false in a production build, so the gallery is left out of it.
 const ComponentGallery = import.meta.env.DEV ? lazy(() => import('@app/dev/gallery/ComponentGallery.jsx')) : null;
 
 export const ROUTE_CONFIG = [

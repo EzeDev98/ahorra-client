@@ -1,11 +1,7 @@
-// Mirrors the server's income rules (IncomeServiceImpl) so mistakes show before submit.
-// The server still has the last word: its message is shown when it refuses something this file let through.
-
+// Mirrors the server's income rules so mistakes show before submit.
 export const MAX_CUSTOM_PERIOD_DAYS = 366;
-// The server refuses an amount at or above this (GeneralConstants.MAX_AMOUNT).
 export const MAX_AMOUNT = 1_000_000_000_000;
 
-// noun completes "The least you usually receive in a ...".
 export const PERIODS = [
   { value: 'DAILY', label: 'Daily', noun: 'day' },
   { value: 'WEEKLY', label: 'Weekly', noun: 'week' },
@@ -17,10 +13,8 @@ export const INITIAL_VALUES = { periodType: 'MONTHLY', periodLength: '', minAmou
 
 export const periodNoun = (periodType) => PERIODS.find((period) => period.value === periodType)?.noun ?? 'period';
 
-// An empty box or a lone dot is not a number.
 const toNumber = (text) => (text === '' || text === '.' ? NaN : Number(text));
 
-// Form values from a saved Income, for coming back to this screen.
 export function valuesFromIncome(income) {
   if (!income) return INITIAL_VALUES;
   return {
@@ -31,7 +25,6 @@ export function valuesFromIncome(income) {
   };
 }
 
-// Returns an object of { fieldName: message } holding only the fields that are wrong.
 export function validateIncome(values) {
   const errors = {};
   const min = toNumber(values.minAmount);
@@ -55,7 +48,6 @@ export function validateIncome(values) {
   return errors;
 }
 
-// The body of PUT /income. periodLength is only sent for a custom period.
 export function toRequestBody(values) {
   return {
     minAmount: Number(values.minAmount),

@@ -1,4 +1,4 @@
-// All Login copy lives here, so changing a word never means touching the screen.
+// All the words on the Login screen.
 export const TITLE = 'Sign in';
 export const DESCRIPTION = 'Welcome back. Enter your username and password.';
 
@@ -7,13 +7,11 @@ export const LABELS = { username: 'Username', password: 'Password' };
 export const WRONG_CREDENTIALS = 'Incorrect username or password.';
 export const GENERIC_ERROR = 'Something went wrong. Please try again.';
 
-// mfaRequired: the server cannot finish a second verification step (plan S7), so nobody can be signed in.
 export const MFA = {
   title: 'Extra verification needed',
   text: 'This account asks for a second verification step, which Ahorra cannot complete yet. Please try again later.',
 };
 
-// Shown above the form when the session ended on its own (the reason comes from sessionManager.getEndedReason()).
 export const SESSION_ENDED = {
   revoked: {
     title: 'You were signed out',

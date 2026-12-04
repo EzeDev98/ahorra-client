@@ -1,12 +1,11 @@
-const DAY = /^(\d{4})-(\d{2})-(\d{2})/; // "2026-10-01"
+// Formats a period's start and end dates as one short range.
+const DAY = /^(\d{4})-(\d{2})-(\d{2})/;
 
 const toDate = (day) => {
   const match = DAY.exec(day ?? '');
   return match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : null;
 };
 
-// "2026-10-01", "2026-10-31" reads "1 to 31 Oct" (the device's language and order). A one-day period reads as one date.
-// Null when either date is missing. locale is for tests.
 export function periodRange(start, end, locale) {
   const from = toDate(start);
   const to = toDate(end);

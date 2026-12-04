@@ -1,12 +1,10 @@
+// One day in the Reports list.
 import Verdict from '@shared/components/feedback/Verdict.jsx';
 import Card from '@shared/components/ui/Card.jsx';
 import { formatMoney } from '@shared/utils/formatMoney.js';
 import { REPORTS_COPY } from './reportsContent.js';
 import { reportDate } from './reportDate.js';
 
-// One day in the Reports list (Guide 2.5): the date, what was spent, how many entries, the verdict and the one-line
-// summary. A day with no entries shows no amount and no verdict, only the words for it: nothing logged is not ₦0 spent.
-// onOpen opens the full report for that day.
 export default function ReportRow({ report, onOpen }) {
   const { date, kind, entryCount, daySpend, verdict, summary } = report;
   const logged = kind !== 'NO_ENTRIES';

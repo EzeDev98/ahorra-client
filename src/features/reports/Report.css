@@ -5,7 +5,6 @@
   padding-bottom: var(--gutter);
 }
 
-/* Keeps the screen the same height of content while the first answer is on its way. */
 .report__loading {
   display: flex;
   justify-content: center;
@@ -37,7 +36,6 @@
   color: var(--color-text-muted);
 }
 
-/* A second line under a value: the share of the spend, and the excess. */
 .report__sub {
   display: block;
   font-size: var(--text-xs);

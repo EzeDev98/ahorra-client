@@ -1,10 +1,10 @@
+// A label, a control, and a hint or error beneath it.
 import { useId } from 'react';
 import './FormField.css';
 import FormError from './FormError.jsx';
 import { FormFieldProvider } from './formFieldContext.js';
 import { cx } from '@shared/utils/classNames.js';
 
-// Label, control, then hint or error. An error replaces the hint in the same slot.
 export default function FormField({ label, hint, error, optional = false, className, children }) {
   const id = useId();
   const labelId = `${id}-label`;

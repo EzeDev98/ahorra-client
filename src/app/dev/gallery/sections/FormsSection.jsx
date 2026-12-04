@@ -1,3 +1,4 @@
+// Gallery section for form fields and controls.
 import { useState } from 'react';
 import { Row, Sample, Section } from '../Section.jsx';
 import AmountField from '@shared/components/ui/AmountField.jsx';

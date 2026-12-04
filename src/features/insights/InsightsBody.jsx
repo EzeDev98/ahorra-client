@@ -1,3 +1,4 @@
+// The body of the Insights screen: the period, the baseline, the spend and the breakdown.
 import Bar from '@shared/components/ui/Bar.jsx';
 import Card from '@shared/components/ui/Card.jsx';
 import DetailRow from '@shared/components/ui/DetailRow.jsx';
@@ -19,9 +20,6 @@ function Section({ heading, children }) {
   );
 }
 
-// The current period against the income baseline (Guide 2.2): the dates, how far into the period, the income range, the
-// baseline, what has been spent and the difference, then the category breakdown. Numbers and plain words only: nothing
-// here judges. A value the server did not send is left out.
 export default function InsightsBody({ data }) {
   const { periodStart, periodEnd, daysElapsed, daysInPeriod, incomeMin, incomeMax, baseline, spend, variance, categories } = data;
   const hasBaseline = Number(baseline) > 0;

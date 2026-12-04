@@ -1,3 +1,4 @@
+// The Reports screen: the last 30 days of daily reports, newest first.
 import { FileText } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import './Reports.css';
@@ -11,9 +12,6 @@ import ReportRow from './ReportRow.jsx';
 import { REPORTS_COPY } from './reportsContent.js';
 import useReportList from './useReportList.js';
 
-// Route "/reports" (Step 10b). The last 30 days of daily reports, newest first (GET /report/daily). Each row opens that
-// day's full report (Step 10c). Inner list screen: top-aligned under PageHeader, not the centred group (Guide 4.8).
-// backTo: Home. detailTo: a function that turns a date into the report's path. Passed in so this file holds no path.
 export default function Reports({ backTo, detailTo }) {
   const navigate = useNavigate();
   const { reports, isPending, loadFailed, retrying, retry } = useReportList();

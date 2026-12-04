@@ -1,9 +1,8 @@
+// The app's button, with primary, secondary, ghost and danger variants and a busy state.
 import './Button.css';
 import Spinner from './Spinner.jsx';
 import { cx } from '@shared/utils/classNames.js';
 
-// variant: 'primary' | 'secondary' | 'ghost' | 'danger'. One size (32px).
-// busy keeps the label in place (so the width never changes), shows a spinner and ignores clicks.
 export default function Button({
   variant = 'primary',
   busy = false,

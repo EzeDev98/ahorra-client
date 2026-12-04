@@ -1,4 +1,4 @@
-// All Settings, Daily reminder copy lives here, so changing a word never means touching the screen.
+// All the words on the Daily reminder screen.
 export const REMINDER_COPY = {
   title: 'Daily reminder',
   label: 'Remind me each evening',

@@ -1,3 +1,4 @@
+// Entry point: wires the session, theme, lock and service worker, then renders the app.
 import '@core/pwa/installPrompt.js';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -30,7 +31,6 @@ configureHttpClient({
   onSessionRevoked: sessionManager.handleSessionRevoked,
 });
 
-// Sign-out, revocation and expiry all end the session: drop every cached answer.
 sessionManager.subscribe(() => {
   if (!sessionManager.hasSession()) clearQueryData();
 });

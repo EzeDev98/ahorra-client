@@ -1,4 +1,4 @@
-// All Reports copy lives here, so changing a word never means touching the screen.
+// All the words on the Reports screen.
 export const REPORTS_COPY = {
   title: 'Reports',
   emptyTitle: 'No reports yet',
@@ -6,6 +6,5 @@ export const REPORTS_COPY = {
   loadFailed: 'Could not load your reports.',
   retry: 'Try again',
   entries: (count) => (count === 1 ? '1 entry' : `${count} entries`),
-  // A day with nothing logged is an absence of logging, never an amount (Guide 2.4).
   noEntries: 'No entries logged',
 };

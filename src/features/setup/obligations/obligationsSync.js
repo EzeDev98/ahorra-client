@@ -1,9 +1,6 @@
+// Brings the server's obligations in line with the form: removes, creates and updates.
 import { snapshot, toBody, toObligation } from './obligationsRules.js';
 
-// Brings the server's list in line with the form: removes what was removed, creates what is new, updates what changed.
-// It stops at the first failure. Progress is reported as it happens (onRemoved, onSaved), so a retry after a failure
-// only does the work that is left and never creates anything twice.
-// Returns the full list as the server now has it.
 export async function syncObligations({ rows, removedIds, api, onRemoved, onSaved }) {
   for (const id of removedIds) {
     await api.remove(id);

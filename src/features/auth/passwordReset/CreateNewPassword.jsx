@@ -1,3 +1,4 @@
+// Password reset, step 3 of 3: choose the new password.
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { ApiError } from '@core/http/httpClient.js';
@@ -12,10 +13,6 @@ import { passwordResetFlow } from './passwordResetFlow.js';
 import { DONE_TOAST, GENERIC_ERROR, HINTS, LABELS, NEW_PASSWORD } from './resetContent.js';
 import { validateNewPassword } from './resetRules.js';
 
-// Route "/forgot-password/new-password". Step 3 of 3: choose the new password. Needs the reset token the code screen
-// obtained; without one (a reload, or a direct visit) the person is sent back to the first screen.
-// Back also starts again, because the code is already used.
-// requestTo: the first screen. loginTo: where to sign in with the new password. Passed in so this file holds no path.
 export default function CreateNewPassword({ requestTo, loginTo }) {
   const navigate = useNavigate();
   const toast = useToast();
@@ -27,7 +24,6 @@ export default function CreateNewPassword({ requestTo, loginTo }) {
   const [focusTick, setFocusTick] = useState(0);
   const stage = useRef(null);
 
-  // After a failed attempt, move focus to the first field that is wrong.
   useEffect(() => {
     if (focusTick) stage.current?.querySelector('[aria-invalid="true"]')?.focus();
   }, [focusTick]);
@@ -39,7 +35,6 @@ export default function CreateNewPassword({ requestTo, loginTo }) {
     navigate(requestTo);
   };
 
-  // Returns the change handler for one field. Typing in a field clears that field's error.
   const onChange = (name) => (event) => {
     const { value } = event.target;
     setValues((current) => ({ ...current, [name]: value }));

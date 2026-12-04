@@ -1,8 +1,7 @@
+// Catches render errors below it and offers Try again without a page reload.
 import { Component } from 'react';
 import SomethingWentWrong from './SomethingWentWrong.jsx';
 
-// Catches render errors anywhere below it. "Try again" clears the failure and renders the children again,
-// with no page reload. Request errors do not reach it: those are handled by each screen.
 export default class ErrorBoundary extends Component {
   state = { failed: false };
 

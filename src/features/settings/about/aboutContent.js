@@ -1,6 +1,4 @@
-// Copy for Settings, About (Step 11f).
-// DRAFT (3 Oct 2026): written from what the app and server do, for the owner and a lawyer to review before release.
-// Replace every [bracketed item] before shipping. Each `body` is a list of paragraphs; nothing else in the screen changes.
+// All the words on the About screen, including the legal text.
 export const ABOUT_COPY = {
   title: 'About',
   appName: 'Ahorra',

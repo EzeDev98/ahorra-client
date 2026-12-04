@@ -1,3 +1,4 @@
+// The Settings screen: one row for each settings screen.
 import { ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import './Settings.css';
@@ -6,9 +7,6 @@ import ScreenContainer from '@shared/components/layout/ScreenContainer.jsx';
 import Card from '@shared/components/ui/Card.jsx';
 import { SETTINGS_COPY } from './settingsContent.js';
 
-// Route "/settings" (Step 11a). The hub, reached from the side panel: one row for each settings screen. Inner list
-// screen: top-aligned under PageHeader (Guide 4.8).
-// backTo: Home. destinations: { income, account, security, appearance, about } paths, passed in so this file holds no path.
 export default function Settings({ backTo, destinations }) {
   const navigate = useNavigate();
 

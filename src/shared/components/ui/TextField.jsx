@@ -1,9 +1,8 @@
+// A text input with optional leading and trailing slots.
 import './control.css';
 import { useFormField } from './formFieldContext.js';
 import { cx } from '@shared/utils/classNames.js';
 
-// leading / trailing: small slots inside the box (a prefix like ₦, or an IconButton).
-// className goes on the box, not the input. Extra props go to the <input>.
 export default function TextField({
   id,
   invalid,

@@ -1,3 +1,4 @@
+// The screen for a path that does not exist.
 import { Compass } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import Button from '@shared/components/ui/Button.jsx';
@@ -6,7 +7,6 @@ import ScreenContainer from '@shared/components/layout/ScreenContainer.jsx';
 import AppLogo from '@shared/components/branding/AppLogo.jsx';
 import './SystemScreen.css';
 
-// to: where "Go back" leads. Passed in so this file holds no path (Step 5 supplies it from routes.js).
 export default function NotFound({ to }) {
   const navigate = useNavigate();
   return (

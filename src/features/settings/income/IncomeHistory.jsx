@@ -1,3 +1,4 @@
+// Lists every income the person has stated, newest first.
 import Button from '@shared/components/ui/Button.jsx';
 import Card from '@shared/components/ui/Card.jsx';
 import InfoBanner from '@shared/components/ui/InfoBanner.jsx';
@@ -7,8 +8,6 @@ import { incomeDate, incomeLastDay, periodWords, rangeWords } from './incomeText
 import { INCOME_SETTINGS } from './settingsIncomeContent.js';
 import useIncomeHistory from './useIncomeHistory.js';
 
-// Every income the person has stated, newest first (GET /income/history): the range, the period and when it applied.
-// The current one is marked. Historical reports use the income that applied at the time (Guide 2.2).
 export default function IncomeHistory() {
   const { history, isPending, loadFailed, retrying, retry } = useIncomeHistory();
 

@@ -1,4 +1,4 @@
-// All Composer copy lives here, so changing a word never means touching the component.
+// All the words in the Composer.
 export const PLACEHOLDER = 'Type or speak an entry';
 export const BUSY_PLACEHOLDER = 'Reading your entry…';
 export const GATED_PLACEHOLDER = 'Confirm pending entries to continue';
@@ -11,10 +11,8 @@ export const LABELS = {
 
 export const GENERIC_ERROR = 'Something went wrong. Please try again.';
 
-// The server's limit for one entry (CaptureRequest).
 export const ENTRY_MAX_LENGTH = 2000;
 
-// Speaking an entry (Step 18). The words are transcribed on the server and put in the input for the person to check.
 export const VOICE = {
   maxSeconds: 60,
   listening: 'Listening…',

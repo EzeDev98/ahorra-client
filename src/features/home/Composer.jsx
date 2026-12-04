@@ -1,3 +1,4 @@
+// The single input line on Home, with send and voice actions.
 import { useRef, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { ArrowUp, Check, Mic, X } from 'lucide-react';
@@ -19,29 +20,19 @@ import {
 } from './composerContent.js';
 import useVoiceRecorder, { voiceSupported } from './useVoiceRecorder.js';
 
-// The single input line, vertically centred on the screen (Guide 7.1). Typing shows a send icon in place of the mic, so
-// only one action button shows. Sending calls POST /entries/capture. While the server reads the entry the field empties
-// and says so in its placeholder; it is read-only rather than disabled, so the keyboard stays up and nothing moves or
-// dims. If the entry is refused, the text comes back as typed with the server's reason underneath.
-// While the day is gated (Guide 7.7, Step 9l) the field is locked with its own placeholder and the mic stays off. A 423
-// from the server is never an error here: the shared mutation handler refreshes the gate state.
-// Step 9d decides the mic. With no connection (Step 9n) the send icon is disabled and the hint says a connection is needed; the text stays as typed. TextField supplies the 16px text and the focus ring.
 export default function Composer({ gated = false }) {
   const [text, setText] = useState('');
   const [hint, setHint] = useState('');
   const input = useRef(null);
   const { online } = useNetwork();
-  // { text, id }: the request id belongs to the exact text it was sent with. A retry of the same text reuses it, so the
-  // server returns the entry it already made instead of a second one. Different text always gets a fresh id.
   const attempt = useRef(null);
 
   const capture = useMutation({ mutationFn: entriesApi.capture });
   const busy = capture.isPending;
   const transcribe = useMutation({ mutationFn: voiceApi.transcribe });
   const transcribing = transcribe.isPending;
-  const fromVoice = useRef(false); // the words in the box came from a recording, so the entry is sent with source VOICE
+  const fromVoice = useRef(false);
 
-  // A finished recording is turned into text on the server and put in the box for the person to check (Step 18c).
   const listen = async (blob) => {
     try {
       const { text: heard } = await transcribe.mutateAsync(blob);
@@ -73,7 +64,7 @@ export default function Composer({ gated = false }) {
     (recorder.recording && VOICE.listening) ||
     (gated && GATED_PLACEHOLDER) ||
     PLACEHOLDER;
-  const shownHint = !online ? OFFLINE_MESSAGE : recorder.recording ? VOICE.listeningHint : hint; // no connection: the entry stays as typed and nothing is queued (Guide 1.1a)
+  const shownHint = !online ? OFFLINE_MESSAGE : recorder.recording ? VOICE.listeningHint : hint;
 
   const onChange = (event) => {
     setText(event.target.value);

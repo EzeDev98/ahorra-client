@@ -1,3 +1,4 @@
+// Password reset, step 1 of 3: enter the phone number on the account.
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ApiError } from '@core/http/httpClient.js';
@@ -11,8 +12,6 @@ import { RESEND_COOLDOWN_MS, passwordResetFlow } from './passwordResetFlow.js';
 import { GENERIC_ERROR, HINTS, LABELS, REQUEST } from './resetContent.js';
 import { cleanPhone, validatePhone } from './resetRules.js';
 
-// Route "/forgot-password". Step 1 of 3: the phone number on the account. The server texts a code.
-// backTo: Login. verifyCodeTo: the code screen. Passed in so this file holds no path.
 export default function RequestReset({ backTo, verifyCodeTo }) {
   const navigate = useNavigate();
   const [phone, setPhone] = useState(() => passwordResetFlow.get()?.phoneNumber ?? '');
@@ -38,8 +37,6 @@ export default function RequestReset({ backTo, verifyCodeTo }) {
 
     const phoneNumber = cleanPhone(phone.trim());
 
-    // Back from the code screen, same number, cooldown still running: the code already sent is still the one to use.
-    // Asking again now would only earn a 429.
     const current = passwordResetFlow.get();
     if (
       current?.phoneNumber === phoneNumber &&

@@ -1,3 +1,4 @@
+// The error screen, with an optional Try again button.
 import { TriangleAlert } from 'lucide-react';
 import Button from '@shared/components/ui/Button.jsx';
 import EmptyState from '@shared/components/ui/EmptyState.jsx';
@@ -5,7 +6,6 @@ import ScreenContainer from '@shared/components/layout/ScreenContainer.jsx';
 import AppLogo from '@shared/components/branding/AppLogo.jsx';
 import './SystemScreen.css';
 
-// onRetry: called by "Try again". Without it no button is shown.
 export default function SomethingWentWrong({ onRetry }) {
   return (
     <ScreenContainer className="system-screen" role="alert">

@@ -1,3 +1,4 @@
+// Gallery section for cards, banners, tags and other surfaces.
 import { Inbox } from 'lucide-react';
 import { Row, Sample, Section } from '../Section.jsx';
 import Badge from '@shared/components/ui/Badge.jsx';

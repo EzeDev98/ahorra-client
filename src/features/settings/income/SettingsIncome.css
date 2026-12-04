@@ -5,7 +5,6 @@
   padding-bottom: var(--gutter);
 }
 
-/* Keeps the screen the same height of content while an answer is on its way. */
 .settings-income__loading {
   display: flex;
   justify-content: center;
@@ -28,7 +27,6 @@
 
 .settings-income__note { margin-top: calc(var(--gap) * 0.75); }
 
-/* The update form: the fields, then the button under them. */
 .settings-income__form {
   display: flex;
   flex-direction: column;
@@ -39,7 +37,6 @@
 .settings-income__form > * { align-self: stretch; }
 .settings-income__form > button { align-self: flex-start; }
 
-/* History: the range and a quiet line of detail under it. */
 .settings-income__items { display: flex; flex-direction: column; }
 
 .settings-income__item {

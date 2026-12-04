@@ -1,3 +1,4 @@
+// The Income settings screen: the current range, a form to change it and the history.
 import { useNavigate } from 'react-router';
 import './SettingsIncome.css';
 import PageHeader from '@shared/components/layout/PageHeader.jsx';
@@ -23,9 +24,6 @@ function Section({ heading, children }) {
   );
 }
 
-// Route "/settings/income" (Step 11b). The income range Ahorra judges spending against: what is in place now, a form to
-// change it (PUT /income) and every earlier range (GET /income/history). Inner screen: top-aligned under PageHeader
-// (Guide 4.8). backTo: Settings. Passed in so this file holds no path.
 export default function SettingsIncome({ backTo }) {
   const navigate = useNavigate();
   const { income, isPending, loadFailed, retrying, retry } = useCurrentIncome();

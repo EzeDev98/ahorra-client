@@ -1,4 +1,4 @@
-// Joins class names, skipping anything falsy: cx('a', isOn && 'b') -> 'a b'.
+// Joins class names, skipping anything falsy.
 export function cx(...parts) {
   return parts.filter(Boolean).join(' ');
 }

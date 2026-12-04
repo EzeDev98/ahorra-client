@@ -1,10 +1,8 @@
-// Whether this person has finished first-run setup on this device. The server only knows about income; the rest of
-// setup (fixed obligations, the lock offer) lives on this device, so "finished" is a flag kept here, per person, and
-// signing out and in again does not repeat setup. The flag is only the word "true"; nothing personal is stored.
+// Records on this device whether the person has finished first-run setup.
 import { sessionManager } from '@features/auth/session/sessionManager.js';
 
 const PREFIX = 'ahorra.setup.complete.';
-const fallback = new Set(); // used when storage is unavailable: lasts until the page closes
+const fallback = new Set();
 
 function keyForCurrentUser() {
   const user = sessionManager.getUser();
@@ -30,7 +28,6 @@ export const setupStatus = {
     try {
       localStorage.setItem(key, 'true');
     } catch {
-      // Storage unavailable: setup counts as finished until this page closes.
     }
   },
 };

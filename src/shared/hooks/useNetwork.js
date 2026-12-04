@@ -1,6 +1,6 @@
+// Tells whether the device is online, and holds the message shown when it is not.
 import { useSyncExternalStore } from 'react';
 
-// Shown by every action that needs the server (capture, confirm, login) while there is no connection.
 export const OFFLINE_MESSAGE = 'A connection is needed. Check your network and try again.';
 
 const subscribe = (listener) => {
@@ -14,10 +14,8 @@ const subscribe = (listener) => {
 
 const getSnapshot = () => navigator.onLine;
 
-// Non-hook read, for use outside components.
 export const isOnline = getSnapshot;
 
-// { online }. Follows the browser's online and offline events.
 export default function useNetwork() {
   return { online: useSyncExternalStore(subscribe, getSnapshot) };
 }

@@ -1,9 +1,9 @@
+// A password input with a show and hide button.
 import { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import IconButton from './IconButton.jsx';
 import TextField from './TextField.jsx';
 
-// Use autoComplete="new-password" on register and reset screens.
 export default function PasswordField({ autoComplete = 'current-password', ...props }) {
   const [visible, setVisible] = useState(false);
 

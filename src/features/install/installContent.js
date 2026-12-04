@@ -1,4 +1,4 @@
-// All Install copy lives here, so changing a word never means touching the screen.
+// All the words on the Install screen.
 export const COPY = {
   title: 'Install Ahorra',
   description: 'Ahorra runs as an installed app. Install it to continue.',
@@ -9,7 +9,6 @@ export const COPY = {
   closeFailed: 'This tab could not close itself. You can close it yourself.',
 };
 
-// Where the installed app appears, for the hand-off line.
 export const HANDOFF_PLACE = {
   ios: 'your Home Screen',
   'ios-inapp': 'your Home Screen',
@@ -18,11 +17,9 @@ export const HANDOFF_PLACE = {
   'safari-desktop': 'your Dock',
 };
 
-// Decorative emoji on the install screens (owner decision, 6 Oct 2026). Hidden from screen readers.
 export const PHONE_EMOJI = '📱';
 export const DONE_EMOJI = '🎉';
 
-// Manual steps per platform, each with an emoji for its tile.
 export const MANUAL_STEPS = {
   ios: [
     { emoji: '📤', text: 'Tap the Share button in your browser toolbar.' },
@@ -50,7 +47,6 @@ export const MANUAL_STEPS = {
   ],
 };
 
-// The hand-off, shown in the browser tab once Ahorra is installed. The tab's job is done: the installed app takes over.
 export const HANDOFF_COPY = {
   installingTitle: 'Installing Ahorra…',
   doneTitle: "You're all set!",

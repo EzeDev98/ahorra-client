@@ -1,3 +1,4 @@
+// The Behavior screen: what the app has learned about the person's spending.
 import { useNavigate } from 'react-router';
 import './Behavior.css';
 import PageHeader from '@shared/components/layout/PageHeader.jsx';
@@ -9,9 +10,6 @@ import BehaviorBody from './BehaviorBody.jsx';
 import { BEHAVIOR_COPY } from './behaviorContent.js';
 import useBehaviorOverview from './useBehaviorOverview.js';
 
-// Route "/behavior" (Step 10e). What the app has learned about the person's spending (GET /behavior/overview): observation
-// mode for the first weeks, then baselines, habits and the trend. Inner screen: top-aligned under PageHeader (Guide 4.8).
-// backTo: Home. Passed in so this file holds no path.
 export default function Behavior({ backTo }) {
   const navigate = useNavigate();
   const { overview, isPending, loadFailed, retrying, retry } = useBehaviorOverview();

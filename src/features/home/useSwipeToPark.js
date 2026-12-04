@@ -1,19 +1,14 @@
+// Lets a card be dragged aside to park it.
 import { useRef } from 'react';
 import { run } from '@core/motion/motion.js';
 
-// Dragging a card does what Later does (Guide 7.6). Returns the pointer handlers to spread onto the card.
-//   enabled  false hands nothing back, so a card that cannot be parked cannot be dragged.
-//   onPark   called when the drag counts: past THRESHOLD px, or a flick.
-//   onBlocked  when given, a drag that counts calls this instead of onPark and the card springs back (the day gate).
-// While dragging, the card follows the finger and fades a little with distance. Too short a drag springs back.
-// A drag that ends is never also a tap: the click that follows it is swallowed.
-const START = 6; // px of movement before it is a drag at all, so a tap is still a tap
-const THRESHOLD = 80; // px
-const FLICK_SPEED = 0.5; // px per ms
-const FLICK_MIN = 24; // px
-const FADE_DISTANCE = 400; // px over which the fade builds up
-const FADE_MAX = 0.35; // the most the card fades while dragged
-const SAMPLE_WINDOW = 100; // ms of movement the flick speed is measured over
+const START = 6;
+const THRESHOLD = 80;
+const FLICK_SPEED = 0.5;
+const FLICK_MIN = 24;
+const FADE_DISTANCE = 400;
+const FADE_MAX = 0.35;
+const SAMPLE_WINDOW = 100;
 
 export default function useSwipeToPark({ enabled, onPark, onBlocked }) {
   const drag = useRef(null);
@@ -44,10 +39,9 @@ export default function useSwipeToPark({ enabled, onPark, onBlocked }) {
         onPark();
         return;
       }
-      onBlocked(); // parking is not allowed right now: the card springs back below and the caller reacts
+      onBlocked();
     }
 
-    // Back to rest, from wherever it was let go.
     const fromTransform = element.style.transform || 'none';
     const fromOpacity = element.style.opacity || '1';
     element.style.transform = '';
@@ -61,7 +55,7 @@ export default function useSwipeToPark({ enabled, onPark, onBlocked }) {
   return {
     onPointerDown(event) {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
-      if (event.target.closest('button, input, textarea, a')) return; // the card's own buttons stay buttons
+      if (event.target.closest('button, input, textarea, a')) return;
       drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, dy: 0, active: false, samples: [] };
     },
 

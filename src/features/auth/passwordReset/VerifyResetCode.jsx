@@ -1,3 +1,4 @@
+// Password reset, step 2 of 3: enter the code from the text message.
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { ApiError } from '@core/http/httpClient.js';
@@ -13,10 +14,6 @@ import { cooldownFromMessage } from '@shared/utils/cooldown.js';
 import { RESEND_COOLDOWN_MS, passwordResetFlow } from './passwordResetFlow.js';
 import { GENERIC_ERROR, LABELS, OTP_LENGTH, RESENT_TOAST, SHORT_CODE_ERROR, VERIFY } from './resetContent.js';
 
-// Route "/forgot-password/verify". Step 2 of 3: the code from the text message. Resending asks for a new code
-// through the same request endpoint, so it counts toward the server's daily limit on requests per number.
-// requestTo: the first screen, where Back leads and where someone with no request in progress is sent.
-// newPasswordTo: where a correct code leads. Passed in so this file holds no path.
 export default function VerifyResetCode({ requestTo, newPasswordTo }) {
   const navigate = useNavigate();
   const toast = useToast();
@@ -30,7 +27,6 @@ export default function VerifyResetCode({ requestTo, newPasswordTo }) {
   const seconds = useCountdown(resendAt);
   const field = useRef(null);
 
-  // After a failed attempt the code is cleared; put the cursor back in the first box.
   useEffect(() => {
     if (focusTick) field.current?.querySelector('input')?.focus();
   }, [focusTick]);
@@ -66,7 +62,6 @@ export default function VerifyResetCode({ requestTo, newPasswordTo }) {
       const result = await authApi.verifyResetOtp({ phoneNumber: flow.phoneNumber, otp });
       if (!result?.resetToken) throw new Error('No reset token in the response.');
       passwordResetFlow.setResetToken(result.resetToken);
-      // The code is used up, so going back to this screen would be pointless: replace it.
       navigate(newPasswordTo, { replace: true });
     } catch (caught) {
       fail(caught instanceof ApiError ? caught.message : GENERIC_ERROR);

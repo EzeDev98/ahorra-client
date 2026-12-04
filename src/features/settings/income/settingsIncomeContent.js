@@ -1,4 +1,4 @@
-// All Settings, Income copy lives here, so changing a word never means touching the screen.
+// All the words on the Income settings screen.
 export const INCOME_SETTINGS = {
   title: 'Income',
   sectionCurrent: 'Current income',

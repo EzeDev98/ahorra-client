@@ -1,4 +1,4 @@
-// All Settings, Account copy lives here, so changing a word never means touching the screen.
+// All the words on the Account screen.
 export const ACCOUNT_COPY = {
   title: 'Account',
   username: 'Username',

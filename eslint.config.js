@@ -1,3 +1,4 @@
+// ESLint rules for the app, with PatternFly imports allowed only inside the ui folder.
 import js from '@eslint/js';
 import globals from 'globals';
 import react from 'eslint-plugin-react';
@@ -22,6 +23,7 @@ export default [
       'react/prop-types': 'off',
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
+      'no-empty': ['error', { allowEmptyCatch: true }],
       'no-restricted-imports': [
         'error',
         {
@@ -35,8 +37,6 @@ export default [
       ],
     },
   },
-  // Build tooling runs in Node, not the browser.
   { files: ['vite.config.js', 'vite-plugins/**'], languageOptions: { globals: globals.node } },
-  // The one folder allowed to import PatternFly.
   { files: ['src/shared/components/ui/**'], rules: { 'no-restricted-imports': 'off' } },
 ];

@@ -1,12 +1,10 @@
+// A report's category lines: name, amount and share of the spend.
 import Card from '@shared/components/ui/Card.jsx';
 import DetailRow from '@shared/components/ui/DetailRow.jsx';
 import { formatMoney } from '@shared/utils/formatMoney.js';
 import { DETAIL_COPY } from './reportDetailContent.js';
 import { formatPercent } from './reportFormat.js';
 
-// A report's category lines: name, amount, share of the spend and, for the period, how much of the excess the category
-// accounts for (attributedExcess is null for day lines and only shown when above zero).
-// lines: CategoryLine[] = { name, amount, sharePercent, attributedExcess }.
 export default function CategoryLines({ lines }) {
   return (
     <Card>

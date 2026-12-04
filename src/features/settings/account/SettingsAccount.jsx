@@ -1,3 +1,4 @@
+// The Account screen: who is signed in, and Sign out.
 import { useState, useSyncExternalStore } from 'react';
 import { useNavigate } from 'react-router';
 import './SettingsAccount.css';
@@ -10,10 +11,6 @@ import DetailRow from '@shared/components/ui/DetailRow.jsx';
 import { ACCOUNT_COPY } from './accountContent.js';
 import { accountProfile } from './accountProfile.js';
 
-// Route "/settings/account" (Step 11c). Read-only: who is signed in, from what sign-in returned (there is no profile
-// endpoint), and Sign out. A detail the token does not carry is left out. Inner screen: top-aligned under PageHeader (Guide 4.8).
-// Signing out ends the session on this device at once; AuthGuard then leaves the screen for Welcome.
-// backTo: Settings. Passed in so this file holds no path.
 export default function SettingsAccount({ backTo }) {
   const navigate = useNavigate();
   const [leaving, setLeaving] = useState(false);

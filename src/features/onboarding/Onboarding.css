@@ -1,6 +1,5 @@
 .onboarding__logo { text-align: center; }
 
-/* Three levels: the wordmark (brand), the ask (text), the promise (muted, one step smaller). */
 .onboarding__head {
   margin-block: var(--gap) var(--gutter);
   text-align: center;
@@ -18,7 +17,6 @@
   color: var(--color-text-muted);
 }
 
-/* The demo: an entry types itself, the confirm card it becomes drops in, and Confirm is tapped. */
 .onboarding__demo {
   display: flex;
   flex-direction: column;
@@ -112,7 +110,6 @@
   padding-block: calc(var(--gutter) * 1.5) var(--gutter);
 }
 
-/* The arrow on Get started leans forward and back, gently. */
 .onboarding__arrow {
   width: var(--icon-size);
   height: var(--icon-size);
@@ -140,7 +137,6 @@
   50% { transform: translateX(var(--arrow-nudge)); }
 }
 
-/* Reduced motion: everything is simply there, and the arrow stays still. */
 @media (prefers-reduced-motion: reduce) {
   .onboarding__typed,
   .onboarding__result,

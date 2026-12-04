@@ -1,10 +1,10 @@
+// A select input built from a list of options.
 import { ChevronDown } from 'lucide-react';
 import './control.css';
 import './SelectField.css';
 import { useFormField } from './formFieldContext.js';
 import { cx } from '@shared/utils/classNames.js';
 
-// options: [{ value, label }]. placeholder adds a disabled first option with value "".
 export default function SelectField({
   id,
   invalid,

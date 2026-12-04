@@ -40,8 +40,6 @@
   gap: var(--gap);
 }
 
-/* Code entry: the boxes are centred, and the buttons are only as wide as the boxes. The body shrinks to its widest
-   child, which is the row of boxes. */
 .ui-form-screen--code .ui-form-screen__body {
   align-self: center;
   width: fit-content;

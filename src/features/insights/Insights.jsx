@@ -1,3 +1,4 @@
+// The Insights screen: spend against the income baseline for the current period.
 import { Wallet } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import './Insights.css';
@@ -11,9 +12,6 @@ import InsightsBody from './InsightsBody.jsx';
 import { INSIGHTS_COPY } from './insightsContent.js';
 import useVariance from './useVariance.js';
 
-// Route "/insights" (Step 10d). Spend against the income baseline for the current period, by category
-// (GET /income/variance). Plain lists and simple bars, no chart library. Inner screen: top-aligned under PageHeader (Guide 4.8).
-// backTo: Home. incomeTo: where income is set. Passed in so this file holds no path.
 export default function Insights({ backTo, incomeTo }) {
   const navigate = useNavigate();
   const { variance, isPending, notFound, loadFailed, retrying, retry } = useVariance();

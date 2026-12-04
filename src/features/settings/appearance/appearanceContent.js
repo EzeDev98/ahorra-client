@@ -1,4 +1,4 @@
-// All Settings, Appearance copy lives here, so changing a word never means touching the screen.
+// All the words on the Appearance screen.
 export const APPEARANCE_COPY = {
   title: 'Appearance',
   group: 'Theme',

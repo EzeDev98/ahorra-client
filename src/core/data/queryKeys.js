@@ -1,5 +1,4 @@
-// Every query key in the app, defined once. Screens never write a key literal.
-// Note for Step 9: give the day status query staleTime: 0, so every mount re-checks the gate.
+// Every query key in the app, defined once.
 export const queryKeys = {
   day: {
     all: ['day'],

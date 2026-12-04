@@ -1,5 +1,4 @@
-// The chosen theme, kept on this device (Step 11e of the plan, Guide 4.2). 'system' follows the device; 'light' and 'dark'
-// force a theme by setting data-theme on <html>, which the colour tokens react to. The only file that touches this storage.
+// Keeps the chosen theme on this device and applies it to the page.
 const KEY = 'ahorra.theme';
 const MODES = ['system', 'light', 'dark'];
 
@@ -26,7 +25,6 @@ function apply() {
 export const themeStore = {
   get: () => mode,
 
-  // next: 'system' | 'light' | 'dark'. Anything else is ignored.
   set(next) {
     if (!MODES.includes(next) || next === mode) return;
     mode = next;
@@ -34,7 +32,6 @@ export const themeStore = {
       if (mode === 'system') localStorage.removeItem(KEY);
       else localStorage.setItem(KEY, mode);
     } catch {
-      // Storage unavailable: the choice lasts until this page closes.
     }
     apply();
     notify();
@@ -50,8 +47,6 @@ export const themeStore = {
 
 let started = false;
 
-// Call once, before the first render (main.jsx), so the first screen already has the right theme. Another tab changing the
-// choice applies here too.
 export function startTheme() {
   if (started) return;
   started = true;

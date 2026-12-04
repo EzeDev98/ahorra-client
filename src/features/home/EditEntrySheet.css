@@ -16,7 +16,6 @@
   color: var(--color-text-muted);
 }
 
-/* The description takes the full width; the amount sits under it with the remove button beside it. */
 .edit-entry__item {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -36,11 +35,8 @@
   line-height: var(--leading-md);
 }
 
-/* Discard sits at the far left of the footer, away from Confirm. */
 .edit-entry__discard { margin-right: auto; }
 
-/* The question lives in the footer, so it never scrolls out of sight: words on the left, the two buttons on the right,
-   and on a narrow screen the buttons drop under the words. */
 .edit-entry__ask {
   flex: 1;
   display: flex;

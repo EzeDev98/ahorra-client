@@ -22,7 +22,6 @@
   cursor: not-allowed;
 }
 
-/* The ring sits on the container; the inner input shows none, or it would double. */
 .ui-control:focus-within {
   border-color: var(--focus-border);
   box-shadow: 0 0 0 var(--focus-ring-size) var(--focus-ring-color);
@@ -44,8 +43,6 @@
   color: var(--color-text-muted);
 }
 
-/* The browser paints saved or autofilled values with its own tint, which a normal background cannot override. Paint over
-   it with the surface colour and keep the text colour, so an autofilled field looks like any other. */
 .ui-control__input:-webkit-autofill,
 .ui-control__input:-webkit-autofill:hover,
 .ui-control__input:-webkit-autofill:focus {

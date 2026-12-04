@@ -1,3 +1,4 @@
+// The side panel over Home: today's figures and navigation.
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import './SidePanel.css';
@@ -12,25 +13,17 @@ import { NAV_ITEMS, PANEL_COPY } from './sidePanelContent.js';
 import { todayVerdict } from './todayVerdict.js';
 import useAmbient from './useAmbient.js';
 
-// The side panel (Guide 7.2, Step 9m). It slides over Home without a route change, so the input stays mounted. Closing is
-// by the scrim, the close button or Escape, and focus goes in and comes back to the menu button (Drawer does all of this).
-// Today: the total with a quiet verdict line and an "N unconfirmed" tag, from GET /report/ambient. While the day is gated
-// the server refuses those figures, so the panel says so instead of asking. Then the four destinations and Sign out.
-// open, onClose: Home owns the state. gated: the day gate from GET /day/status.
-// destinations: { reports, insights, behavior, settings } paths, passed in so this file holds no path.
 export default function SidePanel({ open, gated, destinations, onClose }) {
   const navigate = useNavigate();
   const [leaving, setLeaving] = useState(false);
   const { ambient, failed, retry } = useAmbient({ enabled: open && !gated });
   const line = todayVerdict(ambient);
 
-  // Close first so the panel slides away while the next screen takes over.
   const go = (to) => {
     onClose();
     navigate(to);
   };
 
-  // Ends the session on the device at once; AuthGuard then leaves Home for Welcome. The panel stays up until it does.
   const signOut = () => {
     if (leaving) return;
     setLeaving(true);

@@ -1,3 +1,4 @@
+// The screen shown on a device that cannot run Ahorra.
 import { MonitorX } from 'lucide-react';
 import EmptyState from '@shared/components/ui/EmptyState.jsx';
 import ScreenContainer from '@shared/components/layout/ScreenContainer.jsx';
@@ -19,7 +20,6 @@ const MESSAGES = {
   },
 };
 
-// No button on purpose: there is nothing to retry, and this screen must read even where the colour tokens do not work.
 export default function DeviceNotSupported({ reason, desktop }) {
   const { title, description } = MESSAGES[reason === 'colors' ? `colors-${desktop ? 'desktop' : 'mobile'}` : reason];
   return (

@@ -1,4 +1,4 @@
-// Stand-in for the missing push-subscription endpoints. Nothing is sent anywhere; the subscription is kept on this device.
+// Local stand-in for the push endpoints that keeps the subscription on this device.
 const KEY = 'ahorra.standin.push';
 const REMINDER_KEY = 'ahorra.standin.reminder';
 
@@ -7,7 +7,6 @@ export const pushStandIn = {
     try {
       localStorage.setItem(KEY, JSON.stringify({ endpoint, keys }));
     } catch {
-      // Storage unavailable: nothing to keep.
     }
   },
 
@@ -24,7 +23,6 @@ export const pushStandIn = {
       if (enabled) localStorage.setItem(REMINDER_KEY, 'on');
       else localStorage.removeItem(REMINDER_KEY);
     } catch {
-      // Storage unavailable: nothing to keep.
     }
   },
 
@@ -32,7 +30,6 @@ export const pushStandIn = {
     try {
       localStorage.removeItem(KEY);
     } catch {
-      // Storage unavailable: nothing to remove.
     }
   },
 };

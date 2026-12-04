@@ -1,3 +1,4 @@
+// Shows the spending trend over up to eight weeks.
 import Verdict from '@shared/components/feedback/Verdict.jsx';
 import Card from '@shared/components/ui/Card.jsx';
 import DetailRow from '@shared/components/ui/DetailRow.jsx';
@@ -6,9 +7,6 @@ import { slopeWords } from './behaviorFormat.js';
 import { BEHAVIOR_COPY } from './behaviorContent.js';
 import Section from './Section.jsx';
 
-// The trend over up to eight weeks: spend as a share of the income baseline (Guide 2.3). When spending has been above the
-// baseline across those weeks, the Verdict component says so with its icon and word, in terracotta, never red.
-// trend: { direction, slopePerWeek, latestRatioPercent, weeksUsed, livingAboveMeans }
 export default function TrendSection({ trend }) {
   const rows = [
     [BEHAVIOR_COPY.direction, BEHAVIOR_COPY.directions[trend.direction]],

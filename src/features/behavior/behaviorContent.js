@@ -1,11 +1,9 @@
-// All Behaviour copy lives here, so changing a word never means touching the screen. The wording is descriptive: it
-// states the pattern and the number and lets the person draw the conclusion (Guide 1.1).
+// All the words on the Behavior screen.
 const days = (count) => `${count} ${count === 1 ? 'day' : 'days'}`;
 
 export const BEHAVIOR_COPY = {
   title: 'Behaviour',
 
-  // Observation mode (the first weeks): data is shown, no verdicts.
   observationTitle: 'Getting to know your spending',
   observationText: (observed, until) =>
     `${days(observed)} observed so far. About ${days(until)} to go before Ahorra describes your patterns.`,
@@ -40,7 +38,6 @@ export const BEHAVIOR_COPY = {
   baselineBasis: (window, sample) => `${window}-day average from ${days(sample)} of data`,
   dayTypes: { ALL: '', WEEKDAY: ' on weekdays', WEEKEND: ' on weekends' },
 
-  // Which way a figure is moving. Rising or falling describes the spending, whichever way it counts.
   directions: { STABLE: 'Steady', WORSENING: 'Rising', IMPROVING: 'Falling' },
 
   loadFailed: 'Could not load this screen.',

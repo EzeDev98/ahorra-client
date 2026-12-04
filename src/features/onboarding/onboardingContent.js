@@ -1,10 +1,7 @@
-// All Onboarding copy lives here, so changing a word never means touching the screen.
-// Typing only for now: voice is deferred, so nothing here promises it.
-// The headline is two lines of different weight: the ask, then the promise.
+// All the words on the Onboarding screen.
 export const HEADLINE = 'Tell Ahorra what you spent.';
 export const SUBLINE = 'It keeps the books.';
 
-// The demo above the features: an entry is typed, then the confirm card it becomes. Decorative, hidden from screen readers.
 export const DEMO = {
   entryEmoji: '💬',
   entry: 'Spent ₦2,500 on lunch',
@@ -15,7 +12,6 @@ export const DEMO = {
   confirm: 'Confirm',
 };
 
-// Emoji, not line icons, on this screen only (owner decision, 6 Oct 2026).
 export const FEATURES = [
   {
     id: 'capture',

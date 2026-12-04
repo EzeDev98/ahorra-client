@@ -1,3 +1,4 @@
+// The screen shown while there is no connection.
 import { WifiOff } from 'lucide-react';
 import EmptyState from '@shared/components/ui/EmptyState.jsx';
 import ScreenContainer from '@shared/components/layout/ScreenContainer.jsx';

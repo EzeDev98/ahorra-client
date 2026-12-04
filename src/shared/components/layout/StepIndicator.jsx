@@ -1,7 +1,7 @@
+// Shows the current step out of the total, with a segment per step.
 import './StepIndicator.css';
 import { cx } from '@shared/utils/classNames.js';
 
-// "Step 1 of 2" with a segment per step. Used by the two-step registration.
 export default function StepIndicator({ current, total, className }) {
   return (
     <div className={cx('ui-steps', className)}>

@@ -1,3 +1,4 @@
+// Holds the toasts on screen and provides the function that shows them.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Toast from './Toast.jsx';

@@ -1,3 +1,4 @@
+// The fixed obligations form, which works on a draft and saves it on continue.
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router';
@@ -18,18 +19,14 @@ import { GENERIC_ERROR, LABELS, OBLIGATIONS, OBLIGATIONS_SETTINGS, OTHER_LABEL }
 import { SUGGESTIONS, newRow, rowsFromObligations, validateRows } from './obligationsRules.js';
 import { syncObligations } from './obligationsSync.js';
 
-// How far a new row slides in, in pixels. Same as the other screens; reduced motion keeps a fade.
 const SLIDE_PX = 16;
 
-// The form behind "/setup/obligations". It works on a draft and saves everything when the person continues.
-// initial: the obligations the server already has (empty on a first visit).
-// backTo: the income screen. nextTo: where Continue leads. Passed in so this file holds no path.
 export default function ObligationsForm({ initial, backTo, nextTo, inSettings = false }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const suggestionsId = useId();
   const [rows, setRows] = useState(() => rowsFromObligations(initial));
-  const [removedIds, setRemovedIds] = useState([]); // saved bills the person removed; deleted on Continue
+  const [removedIds, setRemovedIds] = useState([]);
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -40,7 +37,6 @@ export default function ObligationsForm({ initial, backTo, nextTo, inSettings = 
   const justAdded = useRef(null);
   const leaving = useRef(new Set());
 
-  // A new row slides in and takes focus: its amount, or its name for an "Other" bill.
   useLayoutEffect(() => {
     const key = justAdded.current;
     if (!key) return;
@@ -51,7 +47,6 @@ export default function ObligationsForm({ initial, backTo, nextTo, inSettings = 
     item.querySelector('input:not([type="radio"])')?.focus();
   }, [rows]);
 
-  // After a failed attempt, move focus to the first field that is wrong.
   useEffect(() => {
     if (focusTick) stage.current?.querySelector('[aria-invalid="true"]')?.focus();
   }, [focusTick]);
@@ -63,7 +58,6 @@ export default function ObligationsForm({ initial, backTo, nextTo, inSettings = 
     setRows((current) => [...current, row]);
   };
 
-  // Changing a field clears that field's error.
   const changeRow = (key, patch) => {
     setRows((current) => current.map((row) => (row.key === key ? { ...row, ...patch } : row)));
     setErrors((current) => {
@@ -75,7 +69,6 @@ export default function ObligationsForm({ initial, backTo, nextTo, inSettings = 
     setFormError(null);
   };
 
-  // The row fades out, then the ones below glide up into its place.
   const removeRow = async (row, item) => {
     if (busy || leaving.current.has(row.key)) return;
     leaving.current.add(row.key);
@@ -113,7 +106,6 @@ export default function ObligationsForm({ initial, backTo, nextTo, inSettings = 
         onRemoved: (id) => setRemovedIds((current) => current.filter((entry) => entry !== id)),
         onSaved: (key, patch) => setRows((current) => current.map((row) => (row.key === key ? { ...row, ...patch } : row))),
       });
-      // Coming back to this screen starts from what was just saved.
       queryClient.setQueryData(queryKeys.obligations.list(), saved);
       navigate(nextTo);
     } catch (error) {

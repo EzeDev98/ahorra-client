@@ -1,3 +1,4 @@
+// The Verify phone screen: enter the SMS code or ask for a new one after the cooldown.
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { ApiError } from '@core/http/httpClient.js';
@@ -21,17 +22,11 @@ import {
   description,
 } from './verifyContent.js';
 
-// If the server's 429 says how long to wait ("... in 42 seconds"), use it; otherwise assume a full cooldown.
 function cooldownFrom(message) {
   const match = /(\d+)\s*(?:seconds?|secs?)\b/i.exec(message ?? '');
   return match ? Number(match[1]) * 1000 : RESEND_COOLDOWN_MS;
 }
 
-// Route "/verify-phone". Enter the SMS code, or ask for a new one once the cooldown has passed.
-// The phone number comes from pendingVerification (set by Register, or by Login for an unverified account).
-// welcomeTo: where Back leads, and where someone with nothing to verify is sent. loginTo: where a verified account
-// goes to sign in (the username is passed along in the navigation state for Login to fill in).
-// Both are passed in so this file holds no path.
 export default function VerifyPhone({ welcomeTo, loginTo }) {
   const navigate = useNavigate();
   const toast = useToast();
@@ -45,7 +40,6 @@ export default function VerifyPhone({ welcomeTo, loginTo }) {
   const seconds = useCountdown(resendAt);
   const field = useRef(null);
 
-  // After a failed attempt the code is cleared; put the cursor back in the first box.
   useEffect(() => {
     if (focusTick) field.current?.querySelector('input')?.focus();
   }, [focusTick]);

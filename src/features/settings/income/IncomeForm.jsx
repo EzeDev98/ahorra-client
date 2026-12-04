@@ -1,3 +1,4 @@
+// The form for changing the income range from Settings.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { ApiError } from '@core/http/httpClient.js';
@@ -15,10 +16,8 @@ import TextField from '@shared/components/ui/TextField.jsx';
 import { useToast } from '@shared/components/ui/toastContext.js';
 import { INCOME_SETTINGS } from './settingsIncomeContent.js';
 
-// How far the custom-length field slides in, in pixels. Same as the setup screen; reduced motion keeps a fade.
 const SLIDE_PX = 16;
 
-// True when the form holds something other than what is saved.
 function differs(body, current) {
   if (!current) return true;
   return (
@@ -29,11 +28,6 @@ function differs(body, current) {
   );
 }
 
-// The same fields and rules as first-run setup (Step 7a), starting from the saved income. Save is off until something
-// changes. Saving calls PUT /income, which closes the old record and starts a new one; the result is written into the
-// income.current query before anything else, so the setup guard never sees a gap. Everything derived from the old
-// income is marked stale: the history, the reports, the insights and the behaviour figures.
-// current: the saved income, or null.
 export default function IncomeForm({ current }) {
   const queryClient = useQueryClient();
   const toast = useToast();
@@ -49,18 +43,15 @@ export default function IncomeForm({ current }) {
   const noun = periodNoun(values.periodType);
   const dirty = differs(toRequestBody(values), current);
 
-  // The length field arrives with a short slide and fade, before it is first painted.
   useLayoutEffect(() => {
     if (!custom || !lengthField.current) return;
     run(lengthField.current, [{ opacity: 0, transform: `translateY(${-SLIDE_PX}px)` }, { opacity: 1, transform: 'none' }]);
   }, [custom]);
 
-  // After a failed attempt, move focus to the first field that is wrong.
   useEffect(() => {
     if (focusTick) form.current?.querySelector('[aria-invalid="true"]')?.focus();
   }, [focusTick]);
 
-  // Changing a field clears that field's error. Changing the period also clears a stale length error.
   const setField = (name, value) => {
     setValues((existing) => ({ ...existing, [name]: value }));
     setErrors((existing) => ({ ...existing, [name]: undefined, ...(name === 'periodType' ? { periodLength: undefined } : {}) }));

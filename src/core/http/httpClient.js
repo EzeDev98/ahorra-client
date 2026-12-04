@@ -1,4 +1,4 @@
-// The only place the app talks to the network. Configured once from main.jsx; imports nothing from features.
+// The only place the app talks to the network: tokens, refresh on 401 and error mapping.
 import { env } from '@core/config/env.js';
 
 const SESSION_REVOKED = 'SESSION_REVOKED';
@@ -19,7 +19,6 @@ function fallbackMessage(status) {
 const text = (value) => (typeof value === 'string' && value.trim() ? value : null);
 const plainObject = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : null);
 
-// status 0 means the request never reached the server.
 export class ApiError extends Error {
   constructor({ status, message, code = null, fieldErrors = null, body = null, cause }) {
     super(message, cause ? { cause } : undefined);
@@ -35,7 +34,7 @@ export class ApiError extends Error {
   get isSessionRevoked() { return this.code === SESSION_REVOKED; }
   get isNotFound() { return this.status === 404; }
   get isConflict() { return this.status === 409; }
-  get isGated() { return this.status === 423; } // day gate: refresh the gate state, never show as an error
+  get isGated() { return this.status === 423; }
   get isRateLimited() { return this.status === 429; }
 }
 
@@ -45,9 +44,6 @@ let config = {
   onSessionRevoked: () => {},
 };
 
-// getAccessToken(): string | null
-// refreshAccessToken(staleToken): Promise<string | null>; null means the session is over, a throw means try again later
-// onSessionRevoked(error): called when the session is over
 export function configureHttpClient(next) {
   config = { ...config, ...next };
 }
@@ -71,11 +67,6 @@ async function readBody(response) {
   }
 }
 
-// Error shapes the server produces:
-//   RFC 7807 problem detail: { status, title, detail, errors?, code? }
-//   plain message (login and refresh validation): { message }
-//   security entry point (expired token, 403): { statusCode, description: 'UNAUTHORIZED' | 'ACCESS_DENIED' }
-//   revoked session: problem detail with code 'SESSION_REVOKED'
 function toApiError(status, body) {
   const data = plainObject(body) ?? {};
   return new ApiError({
@@ -123,7 +114,6 @@ async function recoverFrom401(error, req) {
   }
 }
 
-// options: { params, auth = true, headers, signal }. With auth: false no token is added and a 401 is returned as is.
 async function request(method, path, { body, params, auth = true, headers, signal } = {}) {
   const req = {
     method,

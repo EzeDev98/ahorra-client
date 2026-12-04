@@ -1,10 +1,9 @@
+// Lists what a usual day looks like, overall and by category.
 import Card from '@shared/components/ui/Card.jsx';
 import { formatMoney } from '@shared/utils/formatMoney.js';
 import { BEHAVIOR_COPY } from './behaviorContent.js';
 import { baselineName } from './behaviorFormat.js';
 
-// What a usual day looks like, overall and by category (Guide 2.3): the average spend a day and what it is based on.
-// Always shown, in both modes. baselines: { category, windowDays, dayType, mean, sampleDays }[]
 export default function BaselineList({ baselines }) {
   return (
     <Card>

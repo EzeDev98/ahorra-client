@@ -1,3 +1,4 @@
+// The Unlock screen: asks for the PIN while the app is locked.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { queryClient } from '@core/data/queryClient.js';
@@ -19,14 +20,8 @@ import { pinService } from './pinService.js';
 import { PIN_LENGTH, pinStore } from './pinStore.js';
 import { SHAKE } from './pinMotion.js';
 
-// Why the session ended, for Login to read (sessionManager.getEndedReason). Matches the key in loginContent.js.
 const FORGOT_PIN = 'forgotPin';
 
-// Route "/unlock". Asks for the PIN while the app is locked. A right PIN unlocks the app and returns the person to
-// where they were (the path UnlockGuard remembered in state.from), or to Home when there is none (a cold start).
-// The wrong-PIN policy lives in pinStore.verify (5 wrong PINs, then a wait that doubles); this screen shows it.
-// There is no Back: nothing else is reachable while locked. "Forgot PIN? Sign in again" (8e) removes the PIN and signs out.
-// homeTo: where to go when there is nowhere to return to. Passed in so this file holds no path.
 export default function Unlock({ homeTo }) {
   const navigate = useNavigate();
   const { pathname, state } = useLocation();
@@ -40,7 +35,6 @@ export default function Unlock({ homeTo }) {
   const boxes = useRef(null);
   const waiting = seconds > 0;
 
-  // Unlock, then go back to where the person was. Only an address inside the app is trusted as a place to return to.
   const goOn = useCallback(() => {
     lockState.unlock();
     const from = state?.from;
@@ -49,19 +43,15 @@ export default function Unlock({ homeTo }) {
     navigate(back ? from : homeTo, { replace: true });
   }, [navigate, state, pathname, homeTo]);
 
-  // No PIN is stored (it was turned off in another tab): nothing to ask for.
   useEffect(() => {
     if (!pinStore.has()) goOn();
   }, [goOn]);
 
-  // While the PIN is being typed, read what Home's setup guard will ask for, so it finds the answer ready and no loading screen
-  // flashes after unlocking. A failed read is ignored here: the guard asks again and handles it.
   useEffect(() => {
     queryClient.prefetchQuery({ queryKey: queryKeys.income.current(), queryFn: incomeApi.get });
     if (!setupStatus.isComplete()) queryClient.prefetchQuery({ queryKey: queryKeys.obligations.list(), queryFn: obligationsApi.list });
   }, []);
 
-  // Put the cursor back in the first box after a failed attempt, and when a wait ends.
   useEffect(() => {
     if (!waiting) boxes.current?.querySelector('input')?.focus();
   }, [focusTick, waiting]);
@@ -81,7 +71,7 @@ export default function Unlock({ homeTo }) {
       const result = await pinService.verify(pin);
       if (result.ok) {
         goOn();
-        return; // stays busy while the screen leaves
+        return;
       }
       setLockedUntil(result.lockedUntil);
       setError(result.lockedUntil ? null : UNLOCK.wrong(result.attemptsLeft));
@@ -99,17 +89,13 @@ export default function Unlock({ homeTo }) {
     if (error) setError(null);
   };
 
-  // "Forgot PIN? Sign in again" (Step 8e). There is no reset: the PIN only guards this screen, not any data. The PIN is
-  // removed first (it is stored under the signed-in person), then the session ends with a reason, which makes AuthGuard
-  // land on Login (and Login say the lock is off). Signing out also unlocks the app (autoLock.js).
   const forgot = () => {
     if (leaving) return;
     setLeaving(true);
-    pinService.forgot(); // the PIN stays on the server; a new one is asked for after the next sign-in
+    pinService.forgot();
     sessionManager.signOut(FORGOT_PIN);
   };
 
-  // While a wait runs the message stays still (a screen reader announces it once); the countdown is separate text.
   const message = waiting ? UNLOCK.lockedOut : error;
 
   return (

@@ -1,6 +1,4 @@
-// All Verify phone copy lives here, so changing a word never means touching the screen.
-// OTP_LENGTH [PROPOSED]: 6 matches the password-reset code on this server; the phone-verification code is made by
-// internal-auth-server and its length is not confirmed. If it differs, this is the one line to change.
+// All the words on the Verify phone screen.
 export const OTP_LENGTH = 6;
 
 export const TITLE = 'Verify your phone';

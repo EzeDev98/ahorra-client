@@ -1,3 +1,4 @@
+// The Install screen: waits for the browser's install prompt or shows manual steps.
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import './Install.css';
@@ -13,12 +14,8 @@ import { COPY, MANUAL_STEPS } from './installContent.js';
 import InstallHandoff from './InstallHandoff.jsx';
 import PhoneFeed from './PhoneFeed.jsx';
 
-// How long to wait for the browser's install prompt before showing manual steps.
 const PROMPT_WAIT_MS = 10000;
 
-// Route "/install". Phases: waiting, ready, installing, manual, handoff.
-// backTo: Onboarding. welcomeTo: where the installed app goes. Passed in so this file holds no path
-// (Step 5 supplies them from routes.js).
 export default function Install({ backTo, welcomeTo }) {
   const navigate = useNavigate();
   const [platform] = useState(getInstallPlatform);
@@ -36,7 +33,6 @@ export default function Install({ backTo, welcomeTo }) {
     return () => clearTimeout(timer);
   }, [promptable, prompt]);
 
-  // Catches an install finished through the browser's own UI while this page is open, which fires no appinstalled event.
   useEffect(() => {
     const query = window.matchMedia('(display-mode: standalone)');
     const onChange = (event) => {
@@ -46,7 +42,6 @@ export default function Install({ backTo, welcomeTo }) {
     return () => query.removeEventListener('change', onChange);
   }, []);
 
-  // Only the installed app's own window moves on to Welcome. A browser tab that has just installed the app stays here, on the hand-off.
   if (isRunningAsApp()) return <Navigate to={welcomeTo} replace />;
 
   let phase = 'waiting';
@@ -67,7 +62,7 @@ export default function Install({ backTo, welcomeTo }) {
     } catch {
       setCancelled(true);
     } finally {
-      clearInstallPrompt(); // the browser allows one use of the prompt
+      clearInstallPrompt();
       setInstalling(false);
     }
   };

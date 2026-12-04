@@ -1,7 +1,6 @@
-// All report detail copy lives here, so changing a word never means touching the screen.
+// All the words on the report detail screen.
 export const DETAIL_COPY = {
   title: 'Report',
-  // A day with nothing logged is an absence of logging, never an amount (Guide 2.4).
   noEntries: 'No entries logged on this day',
   sectionDay: 'The day',
   sectionPeriod: 'This period',
@@ -22,7 +21,6 @@ export const DETAIL_COPY = {
   retry: 'Try again',
 };
 
-// How a variance reads. Descriptive only: the amount and a direction, never a judgement (Guide 1.1).
 export const VARIANCE_WORDS = {
   over: (amount) => `${amount} over`,
   under: (amount) => `${amount} under`,

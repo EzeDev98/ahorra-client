@@ -1,4 +1,4 @@
-// A heading over a block of the Behaviour screen.
+// A heading over a block of the Behavior screen.
 export default function Section({ heading, children }) {
   return (
     <section>

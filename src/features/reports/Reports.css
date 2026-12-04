@@ -5,14 +5,12 @@
   padding-bottom: var(--gutter);
 }
 
-/* Keeps the screen the same height of content while the first answer is on its way. */
 .reports__loading {
   display: flex;
   justify-content: center;
   padding: calc(var(--gutter) * 2) 0;
 }
 
-/* A day. The surface, border and padding come from Card; the whole row is one button. */
 .reports__row {
   display: flex;
   flex-direction: column;
@@ -29,7 +27,6 @@
   .reports__row:hover { border-color: var(--color-field-line); }
 }
 
-/* base.css focus rule has zero specificity, so Card's own border would beat it. Restate it here. */
 .reports__row:focus-visible {
   border-color: var(--focus-border);
   box-shadow: 0 0 0 var(--focus-ring-size) var(--focus-ring-color);

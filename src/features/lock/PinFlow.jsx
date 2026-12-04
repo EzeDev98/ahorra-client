@@ -1,3 +1,4 @@
+// The shared step-by-step screen behind Set PIN, Change PIN and turning the lock off.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ApiError } from '@core/http/httpClient.js';
 import { run } from '@core/motion/motion.js';
@@ -12,21 +13,12 @@ import { SHAKE } from './pinMotion.js';
 import { pinService } from './pinService.js';
 import { PIN_LENGTH, pinStore } from './pinStore.js';
 
-// How far a step slides in, in pixels. Same as the other screens; reduced motion keeps a fade.
 const SLIDE_PX = 16;
 
-// Set: create, then confirm. Change: the current PIN first, then create, then confirm. Off: the current PIN only.
 const STEPS = { set: ['new', 'confirm'], change: ['current', 'new', 'confirm'], off: ['current'] };
 
 const text = (value) => (typeof value === 'function' ? value(PIN_LENGTH) : value);
 
-// The shared engine behind Set PIN and Change PIN. One screen whose content changes step by step.
-//   mode    'set' | 'change' | 'off'
-//   onBack  Back on the first step leaves the flow (Back on "confirm" returns to "create")
-//   onDone  called once the new PIN has been saved
-//   onSkip  optional: shows "Skip for now" (the setup offer only)
-// The new PIN is held in memory only while it is being confirmed, and is stored (hashed) only when both entries match.
-// The current-PIN step uses pinStore.verify, so the wrong-PIN policy and wait apply as they do on Unlock.
 export default function PinFlow({ mode, reset = false, onBack, onDone, onSkip }) {
   const copy = PIN_FLOW[mode];
   const steps = STEPS[mode];
@@ -38,14 +30,13 @@ export default function PinFlow({ mode, reset = false, onBack, onDone, onSkip })
   const [lockedUntil, setLockedUntil] = useState(() => pinStore.getAttempts().lockedUntil);
   const [focusTick, setFocusTick] = useState(0);
   const seconds = useCountdown(lockedUntil);
-  const pending = useRef(''); // the new PIN, while it is being confirmed
-  const currentPin = useRef(''); // the current PIN, kept in change mode so it can go to the server with the new one
-  const direction = useRef(0); // 1 forward, -1 back, 0 first render: which way the next step slides in
+  const pending = useRef('');
+  const currentPin = useRef('');
+  const direction = useRef(0);
   const stage = useRef(null);
   const boxes = useRef(null);
   const waiting = step === 'current' && seconds > 0;
 
-  // A new step slides in (not on the first render).
   useLayoutEffect(() => {
     if (!direction.current) return;
     const from = direction.current * SLIDE_PX;
@@ -56,7 +47,6 @@ export default function PinFlow({ mode, reset = false, onBack, onDone, onSkip })
     });
   }, [index]);
 
-  // Put the cursor in the first box when a step starts, after a failed attempt, and when a wait ends.
   useEffect(() => {
     if (!waiting) boxes.current?.querySelector('input')?.focus();
   }, [focusTick, waiting]);
@@ -92,7 +82,7 @@ export default function PinFlow({ mode, reset = false, onBack, onDone, onSkip })
       try {
         const result = mode === 'off' ? await pinService.remove(pin) : await pinService.verify(pin);
         if (result.ok) {
-          if (index === steps.length - 1) onDone(); // the only step (turning the lock off); stays busy while the screen leaves
+          if (index === steps.length - 1) onDone();
           else {
             currentPin.current = pin;
             go(index + 1);
@@ -113,7 +103,6 @@ export default function PinFlow({ mode, reset = false, onBack, onDone, onSkip })
       return;
     }
 
-    // confirm
     if (pin !== pending.current) {
       fail(PIN_FLOW.mismatch);
       return;
@@ -125,11 +114,10 @@ export default function PinFlow({ mode, reset = false, onBack, onDone, onSkip })
       else await pinService.set(pin);
       pending.current = '';
       currentPin.current = '';
-      onDone(); // stays busy while the screen leaves
+      onDone();
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : UNLOCK.generic;
       if (caught instanceof ApiError && caught.status === 400) {
-        // The server refused the new PIN (too easy to guess): go back and choose another.
         pending.current = '';
         go(index - 1);
         setError(message);
@@ -154,7 +142,6 @@ export default function PinFlow({ mode, reset = false, onBack, onDone, onSkip })
     );
   }
 
-  // While a wait runs the message stays still (a screen reader announces it once); the countdown is separate text.
   const message = waiting ? UNLOCK.lockedOut : error;
   const footer =
     waiting || onSkip ? (

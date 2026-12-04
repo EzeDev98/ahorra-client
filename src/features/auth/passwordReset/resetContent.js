@@ -1,5 +1,4 @@
-// All forgot-password copy lives here, so changing a word never means touching the screens.
-// OTP_LENGTH is password-reset.otp.length on the server (6).
+// All the words on the password reset screens.
 export const OTP_LENGTH = 6;
 
 export const REQUEST = {
@@ -7,7 +6,6 @@ export const REQUEST = {
   description: 'Enter the phone number on your account and we will text you a code.',
 };
 
-// The server answers the same whether or not the number has an account, so this never says a code was sent.
 export const VERIFY = {
   title: 'Enter the code',
   description: (maskedPhone) => `If an account uses ${maskedPhone}, we sent a ${OTP_LENGTH}-digit code to it. Enter it below.`,

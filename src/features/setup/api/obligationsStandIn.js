@@ -1,4 +1,4 @@
-// Stand-in for the missing obligations endpoints. Same function signatures as the real ones; data stays on this device.
+// Local stand-in for the obligations endpoints that keeps the data on this device.
 const KEY = 'ahorra.standin.obligations';
 
 function read() {
@@ -14,7 +14,6 @@ function write(list) {
   try {
     localStorage.setItem(KEY, JSON.stringify(list));
   } catch {
-    // Storage unavailable: changes last until the page closes only.
   }
   return list;
 }
@@ -25,7 +24,6 @@ const save = (list) => {
   memory = write(list);
 };
 
-// Ids must stay unique even when several are created in the same millisecond.
 let lastId = 0;
 const nextId = () => (lastId = Math.max(Date.now(), lastId + 1));
 
