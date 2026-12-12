@@ -16,15 +16,15 @@ function keyToBytes(base64Url) {
   return Uint8Array.from(raw, (char) => char.charCodeAt(0));
 }
 
-async function subscribeDevice() {
+async function subscribeDevice({ wake } = {}) {
   const registration = await waitForWorker();
   if (env.vapidPublicKey && registration) {
     const subscription =
       (await registration.pushManager.getSubscription()) ??
       (await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyToBytes(env.vapidPublicKey) }));
-    await pushApi.subscribe(subscription.toJSON());
+    await pushApi.subscribe(subscription.toJSON(), { wake });
   } else if (isStandIn('push')) {
-    await pushApi.subscribe({ endpoint: STAND_IN_ENDPOINT, keys: {} });
+    await pushApi.subscribe({ endpoint: STAND_IN_ENDPOINT, keys: {} }, { wake });
   } else if (!env.vapidPublicKey) {
     throw new Error('Web push is not configured: VITE_VAPID_PUBLIC_KEY is empty.');
   } else {
@@ -51,7 +51,7 @@ export function enablePush() {
 }
 
 export async function restoreReminder() {
-  const { enabled } = await pushApi.getReminder();
+  const { enabled } = await pushApi.getReminder({ wake: 'silent' });
   if (!enabled) {
     reminderStore.set(false);
     return 'off';
@@ -64,7 +64,7 @@ export async function restoreReminder() {
     reminderStore.set(false);
     return 'needs-tap';
   }
-  await subscribeDevice();
+  await subscribeDevice({ wake: 'silent' });
   reminderStore.set(true);
   return 'on';
 }

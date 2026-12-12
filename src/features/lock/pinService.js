@@ -1,5 +1,6 @@
 // Sets, changes, checks and removes the PIN on the server and keeps this device in step.
 import { ApiError } from '@core/http/httpClient.js';
+import { apiStatus } from '@core/http/serverStatus.js';
 import { sessionManager } from '@features/auth/session/sessionManager.js';
 import { isOnline } from '@shared/hooks/useNetwork.js';
 import { pinApi } from './api/pinApi.js';
@@ -13,6 +14,7 @@ const ACCEPTED = { ok: true, attemptsLeft: MAX_ATTEMPTS, lockedUntil: null };
 
 const tooSlow = (ms) => new Promise((_, reject) => setTimeout(() => reject(new Error('Too slow')), ms));
 const unreachable = (error) => error instanceof ApiError && (error.isNetwork || error.status >= 500);
+const serversAwake = () => apiStatus.getSnapshot().status === 'ready';
 
 function refusal(error) {
   if (!(error instanceof ApiError)) return null;
@@ -49,7 +51,8 @@ function clearForgot() {
 
 export const pinService = {
   async verify(pin) {
-    if (isOnline()) {
+    // While the servers are still waking, a PIN kept on this device is checked here, so unlocking never waits for them.
+    if (isOnline() && (serversAwake() || !pinStore.hasLocal())) {
       try {
         await pinApi.verify(pin);
         await keepOnDevice(pin);

@@ -4,7 +4,7 @@ import { ApiError } from '@core/http/httpClient.js';
 import { queryKeys } from './queryKeys.js';
 
 function shouldRetry(failureCount, error) {
-  if (!(error instanceof ApiError)) return false;
+  if (!(error instanceof ApiError) || error.isWakeCancelled) return false;
   return (error.isNetwork || error.status >= 500) && failureCount < 2;
 }
 

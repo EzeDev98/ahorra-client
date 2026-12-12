@@ -10,6 +10,7 @@ import './styles/reset.css';
 import './styles/base.css';
 import './styles/bridge.css';
 import { configureHttpClient } from '@core/http/httpClient.js';
+import { apiStatus } from '@core/http/serverStatus.js';
 import { clearQueryData, queryClient } from '@core/data/queryClient.js';
 import { sessionManager } from '@features/auth/session/sessionManager.js';
 import { startRefreshAhead } from '@features/auth/session/refreshAhead.js';
@@ -24,6 +25,7 @@ import { appUpdate } from '@core/pwa/appUpdate.js';
 import { registerServiceWorker } from '@core/pwa/registerServiceWorker.js';
 
 startTheme();
+apiStatus.start();
 
 configureHttpClient({
   getAccessToken: sessionManager.getAccessToken,

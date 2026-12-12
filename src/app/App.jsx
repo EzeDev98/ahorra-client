@@ -7,6 +7,7 @@ import ResumeDecision from '@app/startup/ResumeDecision.jsx';
 import UpdatePrompt from '@app/update/UpdatePrompt.jsx';
 import ReminderSync from '@features/notifications/ReminderSync.jsx';
 import AnimatedRoutes from '@app/router/AnimatedRoutes.jsx';
+import WakeOverlay from '@app/wake/WakeOverlay.jsx';
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
           </BrowserRouter>
         </ToastProvider>
       </StartupGate>
+      <WakeOverlay />
     </NetworkGate>
   );
 }

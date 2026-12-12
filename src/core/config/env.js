@@ -13,5 +13,6 @@ export const env = Object.freeze({
     (import.meta.env.VITE_STAND_INS ?? '').split(',').map((name) => name.trim()).filter(Boolean),
   ),
   vapidPublicKey: (import.meta.env.VITE_VAPID_PUBLIC_KEY ?? '').trim(),
-  skipInstallGuard: import.meta.env.DEV && import.meta.env.VITE_SKIP_INSTALL_GUARD === 'true',
+  skipInstallGuard: import.meta.env.VITE_SKIP_INSTALL_GUARD === 'true',
+  internalAuthUrl: (import.meta.env.VITE_INTERNAL_AUTH_URL ?? '').trim(),
 });

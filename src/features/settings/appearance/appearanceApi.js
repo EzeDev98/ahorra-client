@@ -2,7 +2,7 @@
 import { httpClient } from '@core/http/httpClient.js';
 
 export const appearanceApi = {
-  get: () => httpClient.get('/appearance'),
+  get: () => httpClient.get('/appearance', { wake: 'silent' }),
 
-  set: (theme) => httpClient.put('/appearance', { theme }),
+  set: (theme) => httpClient.put('/appearance', { theme }, { wake: 'silent' }),
 };

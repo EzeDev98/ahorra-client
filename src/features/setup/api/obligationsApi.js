@@ -4,7 +4,7 @@ import { isStandIn } from '@core/http/standIn.js';
 import { obligationsStandIn } from './obligationsStandIn.js';
 
 const real = {
-  list: () => httpClient.get('/obligations'),
+  list: ({ wake } = {}) => httpClient.get('/obligations', { wake }),
 
   create: ({ name, amount, cadence }) => httpClient.post('/obligations', { name, amount, cadence }),
 

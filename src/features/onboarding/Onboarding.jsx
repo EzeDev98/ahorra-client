@@ -2,7 +2,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Navigate, useNavigate } from 'react-router';
 import './Onboarding.css';
-import { isPWAInstalled } from '@core/pwa/isPWAInstalled.js';
+import { isInstallRequired } from '@core/pwa/installGuard.js';
 import AppLogo from '@shared/components/branding/AppLogo.jsx';
 import ScreenContainer from '@shared/components/layout/ScreenContainer.jsx';
 import Button from '@shared/components/ui/Button.jsx';
@@ -13,7 +13,7 @@ import { DEMO, FEATURES, HEADLINE, SUBLINE } from './onboardingContent.js';
 export default function Onboarding({ installTo, welcomeTo }) {
   const navigate = useNavigate();
 
-  if (isPWAInstalled()) return <Navigate to={welcomeTo} replace />;
+  if (!isInstallRequired()) return <Navigate to={welcomeTo} replace />;
 
   return (
     <ScreenContainer className="onboarding">

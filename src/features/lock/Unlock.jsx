@@ -48,8 +48,8 @@ export default function Unlock({ homeTo }) {
   }, [goOn]);
 
   useEffect(() => {
-    queryClient.prefetchQuery({ queryKey: queryKeys.income.current(), queryFn: incomeApi.get });
-    if (!setupStatus.isComplete()) queryClient.prefetchQuery({ queryKey: queryKeys.obligations.list(), queryFn: obligationsApi.list });
+    queryClient.prefetchQuery({ queryKey: queryKeys.income.current(), queryFn: () => incomeApi.get({ wake: 'silent' }) });
+    if (!setupStatus.isComplete()) queryClient.prefetchQuery({ queryKey: queryKeys.obligations.list(), queryFn: () => obligationsApi.list({ wake: 'silent' }) });
   }, []);
 
   useEffect(() => {

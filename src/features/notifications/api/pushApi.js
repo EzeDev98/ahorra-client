@@ -4,11 +4,11 @@ import { isStandIn } from '@core/http/standIn.js';
 import { pushStandIn } from './pushStandIn.js';
 
 const real = {
-  subscribe: ({ endpoint, keys }) => httpClient.post('/push/subscriptions', { endpoint, keys }),
+  subscribe: ({ endpoint, keys }, { wake } = {}) => httpClient.post('/push/subscriptions', { endpoint, keys }, { wake }),
 
   unsubscribe: (endpoint) => httpClient.delete('/push/subscriptions', { params: { endpoint } }),
 
-  getReminder: () => httpClient.get('/push/reminder'),
+  getReminder: ({ wake } = {}) => httpClient.get('/push/reminder', { wake }),
 
   setReminder: (enabled) => httpClient.put('/push/reminder', { enabled }),
 };

@@ -2,7 +2,7 @@
 import { httpClient } from '@core/http/httpClient.js';
 
 export const pinApi = {
-  status: () => httpClient.get('/pin/status'),
+  status: () => httpClient.get('/pin/status', { wake: 'silent' }),
 
   set: (pin) => httpClient.post('/pin', { pin, confirmPin: pin }),
 

@@ -25,7 +25,7 @@ function start({ accessToken, refreshToken, userId, username, firstName, expires
 
 async function requestNewTokens(current) {
   try {
-    const data = await httpClient.post('/auth/refresh-token', { refreshToken: current.refreshToken }, { auth: false });
+    const data = await httpClient.post('/auth/refresh-token', { refreshToken: current.refreshToken }, { auth: false, wake: 'silent' });
     if (!data?.accessToken) throw new ApiError({ status: 500, message: 'Unexpected response from the server.' });
     tokenStore.set({
       ...current,
@@ -64,10 +64,10 @@ async function signOut(reason = null) {
   if (!token) return;
   try {
     if (isExpiring(sessionExpiry(session))) {
-      const data = await httpClient.post('/auth/refresh-token', { refreshToken: session.refreshToken }, { auth: false });
+      const data = await httpClient.post('/auth/refresh-token', { refreshToken: session.refreshToken }, { auth: false, wake: 'silent' });
       token = data?.accessToken ?? token;
     }
-    await httpClient.post('/logout/user', undefined, { auth: false, headers: { Authorization: `Bearer ${token}` } });
+    await httpClient.post('/logout/user', undefined, { auth: false, wake: 'silent', headers: { Authorization: `Bearer ${token}` } });
   } catch {
   }
 }

@@ -1,8 +1,7 @@
 // Decides which screen a launch lands on from install, session, lock and setup state.
-import { env } from '@core/config/env.js';
 import { queryClient } from '@core/data/queryClient.js';
 import { queryKeys } from '@core/data/queryKeys.js';
-import { isPWAInstalled } from '@core/pwa/isPWAInstalled.js';
+import { isInstallRequired } from '@core/pwa/installGuard.js';
 import { sessionManager } from '@features/auth/session/sessionManager.js';
 import { lockState } from '@features/lock/lockState.js';
 import { pinService } from '@features/lock/pinService.js';
@@ -26,7 +25,7 @@ async function isIncomeSet({ fetch }) {
   }
   if (!isOnline()) return null;
   try {
-    const income = await Promise.race([queryClient.fetchQuery({ queryKey: key, queryFn: incomeApi.get }), tooSlow(INCOME_WAIT_MS)]);
+    const income = await Promise.race([queryClient.fetchQuery({ queryKey: key, queryFn: () => incomeApi.get({ wake: 'silent' }) }), tooSlow(INCOME_WAIT_MS)]);
     return income !== null;
   } catch {
     return null;
@@ -41,7 +40,7 @@ async function hasObligations({ fetch }) {
   }
   if (!isOnline()) return null;
   try {
-    const list = await Promise.race([queryClient.fetchQuery({ queryKey: key, queryFn: obligationsApi.list }), tooSlow(INCOME_WAIT_MS)]);
+    const list = await Promise.race([queryClient.fetchQuery({ queryKey: key, queryFn: () => obligationsApi.list({ wake: 'silent' }) }), tooSlow(INCOME_WAIT_MS)]);
     return list.length > 0;
   } catch {
     return null;
@@ -49,8 +48,7 @@ async function hasObligations({ fetch }) {
 }
 
 export async function decideRoute({ launching, pathname = '' }) {
-  const installed = env.skipInstallGuard || isPWAInstalled();
-  if (!installed) return null;
+  if (isInstallRequired()) return null;
 
   if (!sessionManager.hasSession()) return launching ? ROUTES.welcome : null;
 

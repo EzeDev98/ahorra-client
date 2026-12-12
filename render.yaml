@@ -10,6 +10,10 @@ services:
         value: "22"
       - key: VITE_API_BASE_URL
         sync: false
+      - key: VITE_INTERNAL_AUTH_URL
+        sync: false
+      - key: VITE_SKIP_INSTALL_GUARD
+        value: "false"
       - key: VITE_VAPID_PUBLIC_KEY
         sync: false
     routes:

@@ -6,6 +6,21 @@
     <title>Ahorra</title>
     <meta name="color-scheme" content="light dark" />
     <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Starts waking ahorra-server and Internal Auth while the app's JavaScript is still downloading.
+      (function () {
+        var api = '%VITE_API_BASE_URL%';
+        if (api.indexOf('%') !== 0) {
+          fetch(api.replace(/\/+$/, '') + '/keep-alive', { cache: 'no-store' }).catch(function () {});
+        }
+        var auth = '%VITE_INTERNAL_AUTH_URL%';
+        if (auth && auth.indexOf('%') !== 0) {
+          try {
+            fetch(new URL('/actuator/health', auth).toString(), { mode: 'no-cors', cache: 'no-store' }).catch(function () {});
+          } catch (e) {}
+        }
+      })();
+    </script>
     <meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0F1219" media="(prefers-color-scheme: dark)" />
     <script>

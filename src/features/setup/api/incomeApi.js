@@ -2,9 +2,9 @@
 import { httpClient } from '@core/http/httpClient.js';
 
 export const incomeApi = {
-  async get() {
+  async get({ wake } = {}) {
     try {
-      return await httpClient.get('/income');
+      return await httpClient.get('/income', { wake });
     } catch (error) {
       if (error.isNotFound) return null;
       throw error;
